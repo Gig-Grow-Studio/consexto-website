@@ -632,12 +632,7 @@ home(){
       <div class="shead"><div><span class="eyebrow">Services</span><h2 class="display d2">Integrated, by design</h2></div><a class="link" href="#services">All services ${arrow}</a></div>
       <div class="rooms">${Object.entries(SERVICES).map(([k,v])=>`<a class="rcard" href="#${k}"><img src="${I(v.img)}" alt="${v.name}" loading="lazy"><span class="num">${v.num}</span><div class="meta"><h3>${v.name}</h3><p>${v.tag}</p><span class="link" style="min-height:32px">Discover ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
-  + `<section class="band on-light" id="features"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Home Cinema · Signature rooms</span><h2 class="display d2">Each room, its own character</h2></div></div>
-      <div class="tabs" role="tablist" aria-label="Rooms">${Object.entries(ROOMS).map(([k,r],i)=>`<button class="tab" role="tab" type="button" id="tab-${k}" aria-controls="panel" aria-selected="${i===0}" data-room="${k}">${r.name}</button>`).join('')}</div>
-      <div id="panel" role="tabpanel">${featurePanel('forma')}</div>
-    </div></section>`
-  + `<section class="band on-char"><div class="wrap">
+  + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">The process</span><h2 class="display d2">From first idea to first screening</h2></div>
       <p class="body" style="margin:0;max-width:40ch">One team accompanies every project, so nothing is lost between design, engineering and installation.</p></div>
       ${steps(STEPS)}
@@ -646,7 +641,7 @@ home(){
       <div class="wrap"><div class="chapter-in">
         <span class="eyebrow">Beyond the collection</span>
         <h2 class="display d2">Looking for something entirely your own?</h2>
-        <p>Forma, Axis and Lumen are our starting points. When a space asks for more, we design it from a blank page: your architecture, your rituals, one room that exists nowhere else.</p>
+        <p>Our signature rooms are a starting point. When a space asks for more, we design it from a blank page: your architecture, your rituals, one room that exists nowhere else.</p>
         <a class="link" href="#projects">See our projects ${arrow}</a>
       </div></div>
     </section>`
@@ -858,14 +853,6 @@ function startHero(){
   go(0); restart();
 }
 
-function featurePanel(k){
-  const r = ROOMS[k];
-  return `<div class="fpanel"><div class="ph"><img src="${I(r.f1.img)}" alt="${r.name} interior" loading="lazy"></div>
-    <div class="txt"><h3 class="display d3">${r.name}</h3><p style="margin:0;color:var(--body-l)">${r.tag}</p>
-    <dl><div><dt>${r.f1.label}</dt><dd><b>${r.f1.title}</b>${r.f1.text}</dd></div><div><dt>${r.f2.label}</dt><dd><b>${r.f2.title}</b>${r.f2.text}</dd></div></dl>
-    <div><a class="btn" href="#${k}">Discover ${r.name}</a></div></div></div>`;
-}
-
 function projectPanel(k){
   const p = PROJECTS[k];
   return `<div class="fpanel"><div class="ph"><img src="${I(p.img)}" alt="${p.name}, ${p.type.toLowerCase()}" loading="lazy"></div>
@@ -930,7 +917,7 @@ document.getElementById('mega-projects').innerHTML = Object.entries(PROJECTS).ma
 
 const app = document.getElementById('app'), hdr = document.getElementById('hdr');
 let lenis = null;
-const SECTIONS = new Set(['enquire','gallery','features','solutions','collection']);
+const SECTIONS = new Set(['enquire','gallery','solutions','collection']);
 let current = null;
 
 function closeMenus(){
@@ -959,8 +946,7 @@ function render(){
 function bind(){
   app.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
     t.parentElement.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
-    if (t.dataset.room) document.getElementById('panel').innerHTML = featurePanel(t.dataset.room);
-    else document.getElementById('ppanel').innerHTML = projectPanel(t.dataset.project);
+    document.getElementById('ppanel').innerHTML = projectPanel(t.dataset.project);
   }));
   app.querySelectorAll('[data-gallery]').forEach(g=>{
     const list = g.dataset.gallery.split(',');
