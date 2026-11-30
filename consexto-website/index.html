@@ -646,8 +646,7 @@ home(){
       </div></div>
     </section>`
   + `<section class="band dark-tabs" id="projects-tabs"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Projects</span><h2 class="display d2">Where every room becomes a signature</h2></div>
-      <p class="body" style="margin:0;max-width:44ch">We go beyond predefined concepts. Every space begins with a unique vision, shaped by character, intention and precision.</p></div>
+      <div class="shead"><div><span class="eyebrow">Projects</span><h2 class="display d2">Where every room becomes a signature</h2></div></div>
       <div class="tabs" role="tablist" aria-label="Projects">${Object.entries(PROJECTS).map(([k,p],i)=>`<button class="tab" role="tab" type="button" aria-controls="ppanel" aria-selected="${i===0}" data-project="${k}">${p.name}</button>`).join('')}</div>
       <div id="ppanel" role="tabpanel">${projectPanel(Object.keys(PROJECTS)[0])}</div>
     </div></section>`
