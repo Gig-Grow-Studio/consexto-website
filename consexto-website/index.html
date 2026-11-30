@@ -197,6 +197,15 @@ button{font:inherit;color:inherit}
 .fpanel dd{margin:0}
 .fpanel .txt .d3{font-size:clamp(20px,1.8vw,26px)}
 .fpanel dd b{display:block;font-weight:400;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.dark-tabs .tabs{border-color:var(--line-d)}
+.dark-tabs .tab{color:var(--mute-d)}
+.dark-tabs .tab::after{background:var(--white)}
+.dark-tabs .tab:hover,.dark-tabs .tab[aria-selected="true"]{color:var(--white)}
+.dark-tabs .fpanel .ph{background:var(--graphite)}
+.dark-tabs .fpanel dl,.dark-tabs .fpanel dl > div{border-color:var(--line-d)}
+.dark-tabs .fpanel dt{color:var(--mute-d)}
+.dark-tabs .fpanel dd{color:var(--mute-d)}
+.dark-tabs .fpanel dd b{color:var(--white)}
 @media (max-width:860px){.fpanel{grid-template-columns:1fr}}
 
 /* split */
@@ -641,14 +650,11 @@ home(){
         <a class="link" href="#projects">See our projects ${arrow}</a>
       </div></div>
     </section>`
-  + `<section class="band"><div class="wrap split">
-      <div class="ph" style="aspect-ratio:4/5"><img src="${I('skyfall')}" alt="Skyfall private cinema" loading="lazy"></div>
-      <div class="txt"><span class="eyebrow">Projects</span>
-        <h2 class="display d2">Where every room becomes a signature</h2>
-        <p class="body" style="margin:0">We go beyond predefined concepts. Every space begins with a unique vision, shaped by character, intention and precision. The result is an environment designed exclusively for the way you live.</p>
-        <ul class="plist">${Object.entries(PROJECTS).map(([k,p])=>`<li><a href="#${k}"><img src="${I(p.img)}" alt="" loading="lazy"><div><b>${p.name}</b><span>${p.tag}</span></div><span class="ar" style="width:28px;height:1px;background:currentColor;position:relative"></span></a></li>`).join('')}</ul>
-        <div><a class="btn" href="#projects">View all projects</a></div>
-      </div>
+  + `<section class="band dark-tabs" id="projects-tabs"><div class="wrap">
+      <div class="shead"><div><span class="eyebrow">Projects</span><h2 class="display d2">Where every room becomes a signature</h2></div>
+      <p class="body" style="margin:0;max-width:44ch">We go beyond predefined concepts. Every space begins with a unique vision, shaped by character, intention and precision.</p></div>
+      <div class="tabs" role="tablist" aria-label="Projects">${Object.entries(PROJECTS).map(([k,p],i)=>`<button class="tab" role="tab" type="button" aria-controls="ppanel" aria-selected="${i===0}" data-project="${k}">${p.name}</button>`).join('')}</div>
+      <div id="ppanel" role="tabpanel">${projectPanel(Object.keys(PROJECTS)[0])}</div>
     </div></section>`
   + `<section class="band on-mist"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Journal</span><h2 class="display d2">Latest news</h2></div><a class="link" href="#home">All articles ${arrow}</a></div>
@@ -860,6 +866,14 @@ function featurePanel(k){
     <div><a class="btn" href="#${k}">Discover ${r.name}</a></div></div></div>`;
 }
 
+function projectPanel(k){
+  const p = PROJECTS[k];
+  return `<div class="fpanel"><div class="ph"><img src="${I(p.img)}" alt="${p.name}, ${p.type.toLowerCase()}" loading="lazy"></div>
+    <div class="txt"><h3 class="display d3">${p.name}</h3><p style="margin:0;color:var(--mute-d)">${p.tag}</p>
+    <dl><div><dt>${p.type}</dt><dd><b>${p.introTitle}</b>${p.intro}</dd></div><div><dt>The detail</dt><dd><b>${p.d1.title}</b>${p.d1.text}</dd></div></dl>
+    <div style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center"><a class="btn" href="#${k}">Discover ${p.name}</a><a class="link" href="#projects">All projects ${arrow}</a></div></div></div>`;
+}
+
 function roomView(k){
   const r = ROOMS[k], keys = Object.keys(ROOMS), nx = keys[(keys.indexOf(k)+1)%keys.length];
   return hero({img:r.img,eyebrow:`Home Cinema · ${r.num}`,title:r.name,lede:r.tag,cta:'<div style="margin-top:6px"><a class="btn" href="#enquire" style="min-height:40px;padding:0 20px">Enquire</a></div>'})
@@ -944,8 +958,9 @@ function render(){
 
 function bind(){
   app.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
-    app.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
-    document.getElementById('panel').innerHTML = featurePanel(t.dataset.room);
+    t.parentElement.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
+    if (t.dataset.room) document.getElementById('panel').innerHTML = featurePanel(t.dataset.room);
+    else document.getElementById('ppanel').innerHTML = projectPanel(t.dataset.project);
   }));
   app.querySelectorAll('[data-gallery]').forEach(g=>{
     const list = g.dataset.gallery.split(',');
