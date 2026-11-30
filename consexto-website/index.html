@@ -224,7 +224,16 @@ button{font:inherit;color:inherit}
 .plist span{font-size:13px;color:var(--mute-d)}
 
 /* journal */
-.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.4vw,32px)}
+.news{--gap:clamp(20px,2.4vw,32px);display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
+.news::-webkit-scrollbar{display:none}
+.news:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
+.news .ncard{flex:0 0 calc((100% - 2*var(--gap))/3);scroll-snap-align:start}
+@media (max-width:900px){.news .ncard{flex-basis:78%}}
+.shead .sl-nav{display:flex;flex-direction:row;gap:10px;flex-shrink:0;align-self:flex-end}
+.sl-btn{width:48px;height:40px;display:grid;place-items:center;background:none;border:1px solid var(--line-l);color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.sl-btn svg{width:20px;height:10px;fill:none;stroke:currentColor;stroke-width:1.2}
+.sl-btn:hover:not(:disabled){background:var(--ink);color:var(--white);border-color:var(--ink)}
+.sl-btn:disabled{opacity:.3;cursor:default}
 .ncard{display:flex;flex-direction:column;gap:18px}
 .ncard .ph{aspect-ratio:4/3;overflow:hidden;background:var(--stone)}
 .ncard img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
@@ -561,7 +570,10 @@ const BRANDS = ['Bang & Olufsen','Steinway Lyngdorf','Barco Residential','Sony',
 const NEWS = [
   ['Inside the room','How we calibrate a private cinema','From the first measurement to the final screening, a look at the work behind the sound.','sky1'],
   ['Projects','Designing a cinema for living rooms','When the cinema shares the space with everyday life, architecture leads the technology.','living'],
-  ['Studio','Architecture that hides the technology','Why every Consexto room starts with proportion and material, long before equipment.','room80']
+  ['Studio','Architecture that hides the technology','Why every Consexto room starts with proportion and material, long before equipment.','room80'],
+  ['Image & Sound','Music in every room','How multi-room audio disappears into the architecture of a home, leaving only the sound.','multiroom'],
+  ['Outdoor','Cinema under the open sky','Bringing picture and sound outside without compromising the garden or the view.','outdoor'],
+  ['Home Automation','One gesture, the whole house','Lighting, climate and cinema, brought together in a single, intuitive control.','homecontrol']
 ];
 
 const arrow = '<span class="ar"></span>';
@@ -651,8 +663,9 @@ home(){
       <div id="ppanel" role="tabpanel">${projectPanel(Object.keys(PROJECTS)[0])}</div>
     </div></section>`
   + `<section class="band on-mist"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Journal</span><h2 class="display d2">Latest news</h2></div><a class="link" href="#home">All articles ${arrow}</a></div>
-      <div class="news">${NEWS.map(n=>`<a class="ncard" href="#home"><div class="ph"><img src="${I(n[3])}" alt="" loading="lazy"></div><span class="eyebrow">${n[0]}</span><h3>${n[1]}</h3><p>${n[2]}</p></a>`).join('')}</div>
+      <div class="shead"><div><span class="eyebrow">Journal</span><h2 class="display d2">Latest news</h2></div>
+        <div class="sl-nav"><button type="button" class="sl-btn" data-dir="-1" aria-label="Previous articles" disabled><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M23 6H1m5-5L1 6l5 5"/></svg></button><button type="button" class="sl-btn" data-dir="1" aria-label="Next articles"><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M1 6h22m-5-5 5 5-5 5"/></svg></button></div></div>
+      <div class="news" tabindex="0" aria-label="Latest news">${NEWS.map(n=>`<article class="ncard"><div class="ph"><img src="${I(n[3])}" alt="" loading="lazy"></div><span class="eyebrow">${n[0]}</span><h3>${n[1]}</h3><p>${n[2]}</p></article>`).join('')}</div>
     </div></section>`;
 },
 
@@ -947,6 +960,12 @@ function bind(){
     t.parentElement.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',x===t));
     document.getElementById('ppanel').innerHTML = projectPanel(t.dataset.project);
   }));
+  app.querySelectorAll('.news').forEach(track=>{
+    const btns=track.parentElement.querySelectorAll('.sl-btn');
+    const upd=()=>{const max=track.scrollWidth-track.clientWidth-2; btns[0].disabled=track.scrollLeft<=2; btns[1].disabled=track.scrollLeft>=max;};
+    btns.forEach(b=>b.addEventListener('click',()=>{const c=track.querySelector('.ncard'); const step=(c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||0))*(innerWidth>900?3:1); track.scrollBy({left:step*+b.dataset.dir});}));
+    track.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
+  });
   app.querySelectorAll('[data-gallery]').forEach(g=>{
     const list = g.dataset.gallery.split(',');
     g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openLb(list,+b.dataset.i)));
