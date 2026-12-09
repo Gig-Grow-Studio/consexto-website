@@ -164,7 +164,8 @@ button{font:inherit;color:inherit}
 .rcard .num{position:absolute;top:clamp(20px,2.4vw,32px);left:clamp(20px,2.4vw,32px);font-size:11px;letter-spacing:.16em;color:var(--mute-d)}
 .rcard h3{margin:0;font-weight:400;font-size:clamp(17px,1.5vw,21px);letter-spacing:.08em;text-transform:uppercase}
 .rcard p{margin:0;color:#d4d4d6;font-size:14px}
-@media (max-width:860px){.rooms{grid-template-columns:1fr}.rcard{aspect-ratio:4/3}}
+.rooms.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.rooms,.rooms.two{grid-template-columns:1fr}.rcard{aspect-ratio:4/3}}
 
 /* process */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1px solid var(--line-d)}
@@ -513,8 +514,9 @@ const ROOMS = {
     f1:{label:'Design',title:'Layers with a clear structure',text:'A regular sequence of vertical panels gives the room a steady rhythm. The planes overlap subtly, introducing depth while preserving the order of the composition.'},
     f2:{label:'Experience',title:'A solid, quiet presence',text:'Light set between the planes reveals the separation between layers a little at a time. The rhythm remains steady as the depth comes into view, giving the cinema a grounded, timeless character.'}}
 };
-// Rooms with photographs: the only ones shown and routed.
-const LIVE = Object.fromEntries(Object.entries(ROOMS).filter(([k,r])=>r.img));
+// Rooms are hidden for now (no room pages, no links). To bring them back, use:
+// const LIVE = Object.fromEntries(Object.entries(ROOMS).filter(([k,r])=>r.img));
+const LIVE = {};
 
 const PROJECTS = {
   skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
@@ -788,8 +790,8 @@ services(){
         <p class="body" style="margin:0">Geometry sets the rhythm of a room. Proportion, texture and light give it character. Together, we create a private cinema with a distinct sense of place and a clear purpose: to draw you into the film.</p></div>
     </div></section>`
   + `<section class="band on-char" id="collection"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">The collection</span><h2 class="display d2">The Concin Collection</h2></div></div>
-      <div class="rooms">${Object.entries(LIVE).map(([k,r])=>`<a class="rcard" href="#${k}"><img src="${I(r.img)}" alt="${r.name} cinema room" loading="lazy"><span class="num">${r.num}</span><div class="meta"><h3>${r.name}</h3><p>${r.tag}</p><span class="link" style="min-height:32px">Discover more ${arrow}</span></div></a>`).join('')}</div>
+      <div class="shead"><div><span class="eyebrow">Our projects</span><h2 class="display d2">Private cinemas by Consexto</h2></div><a class="link" href="#projects">All projects ${arrow}</a></div>
+      <div class="rooms two">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">The philosophy</span><h2 class="display d2">What every room shares</h2></div></div>
@@ -810,7 +812,7 @@ projects(){
     </div></section>`
   + `<section class="band"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Portfolio</span><h2 class="display d2">Our projects</h2></div></div>
-      <div class="rooms" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
+      <div class="rooms two">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="band on-char"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">How we work</span><h2 class="display d2">Behind every project</h2></div></div>${steps(BESPOKE_STEPS)}</div></section>`
