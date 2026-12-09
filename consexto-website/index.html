@@ -145,7 +145,7 @@ button{font:inherit;color:inherit}
 .shead > div{display:flex;flex-direction:column;gap:20px;min-width:0}
 
 /* room cards */
-.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px) clamp(12px,1.4vw,20px)}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px) clamp(12px,1.4vw,20px)}
 .member{margin:0;display:flex;flex-direction:column;gap:16px}
 .mph{aspect-ratio:4/5;overflow:hidden;background:var(--graphite);display:grid;place-items:center}
 .mph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .8s var(--ease),transform 1.6s var(--ease)}
@@ -164,7 +164,8 @@ button{font:inherit;color:inherit}
 .rcard .num{position:absolute;top:clamp(20px,2.4vw,32px);left:clamp(20px,2.4vw,32px);font-size:11px;letter-spacing:.16em;color:var(--mute-d)}
 .rcard h3{margin:0;font-weight:400;font-size:clamp(17px,1.5vw,21px);letter-spacing:.08em;text-transform:uppercase}
 .rcard p{margin:0;color:#d4d4d6;font-size:14px}
-@media (max-width:860px){.rooms{grid-template-columns:1fr}.rcard{aspect-ratio:4/3}}
+.rooms.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.rooms,.rooms.two{grid-template-columns:1fr}.rcard{aspect-ratio:4/3}}
 
 /* process */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));border-top:1px solid var(--line-d)}
@@ -463,7 +464,7 @@ button{font:inherit;color:inherit}
       <div><h4>Services</h4><ul><li><a href="#home-cinema">Home Cinema</a></li><li><a href="#image-and-sound">Image &amp; Sound</a></li><li><a href="#home-automation">Home Automation</a></li></ul></div>
       <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li></ul></div>
       <div><h4>Studio</h4><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Showrooms</h4><ul><li>Porto</li><li>Cascais</li><li>Algarve</li></ul></div>
+      <div><h4>Showrooms</h4><ul><li>Porto</li><li>Lisboa</li><li>Algarve</li></ul></div>
       <div><h4>Porto Lab</h4><ul><li>Av. da Boavista 3769 L29/30</li><li>4100-139 Porto, Portugal</li><li style="user-select:all">+351 222 022 106</li></ul></div>
     </div>
     <div class="ftr-bot"><span>© 2026 Consexto · Creativity &amp; Technology</span><span>Privacy · Cookies · Instagram · LinkedIn</span></div>
@@ -486,27 +487,51 @@ const PHONE = '+351 222 022 106';
 const ROOMS = {
   forma:{name:'Forma',num:'01',tag:'Defined by geometry. Balanced by design.',img:'forma',gallery:['forma','forma3','forma2','forma4','detail'],
     philosophy:'Light, space and clarity define every decision. Soft transitions and integrated light create a calm and effortless atmosphere. Every surface, proportion and detail works in harmony, creating a seamless experience where technology quietly disappears.',
-    f1:{label:'Design',title:'Precision in form',text:'Every proportion is carefully considered. Geometry, materiality and alignment create an architecture that feels clean, refined and quietly confident. Simplicity becomes the expression of precision.',img:'forma2'},
-    f2:{label:'Calm experience',title:'Where balance becomes experience',text:'The room disappears into the experience. Light, acoustics and carefully composed surfaces work together to create an atmosphere that feels calm, immersive and effortlessly comfortable from the moment the film begins.',img:'forma3'}},
+    f1:{label:'Design',title:'Precision in form',text:'Precisely aligned planes and carefully considered proportions give the room a classical character. Each surface has a clear place in the composition, and subtle shifts between volumes give the room depth while keeping its geometry legible.',img:'forma2'},
+    f2:{label:'Calm experience',title:'Where balance becomes experience',text:'A continuous line of light traces the transitions between planes, bringing the room’s proportions into view. The even glow lends the cinema a quiet, settled atmosphere that reflects the order of its architecture.',img:'forma3'}},
   axis:{name:'Axis',num:'02',tag:'Where light becomes structure.',img:'axis',gallery:['axis','about','room80','seating','detail'],
     philosophy:'Every surface, proportion and material is carefully composed to express clarity and balance. The result is a space where geometry becomes architecture, and every detail feels intentional.',
-    f1:{label:'Design',title:'Designed with precision',text:'Every surface, proportion and material is carefully composed to express clarity and balance. Geometry becomes architecture, and every detail feels intentional.',img:'about'},
-    f2:{label:'Calm experience',title:'Experience, in balance',text:'Every line serves a purpose. Geometry, light and sound work together to create an atmosphere of clarity, focus and quiet immersion. Nothing competes for attention.',img:'axis'}},
+    f1:{label:'Design',title:'The rhythm of repetition',text:'Precisely spaced vertical panels set the rhythm of the room. Linear lighting follows their alignment, creating a recurring pattern of light and shadow that gives the walls a strong architectural presence and draws the eye forward.',img:'about'},
+    f2:{label:'Experience',title:'The screen in focus',text:'The room’s visual order keeps distractions to a minimum. From the seat, the repeated lines along the walls lead the gaze towards the screen, giving the film a clear focal point from the first frame.',img:'axis'}},
   lumen:{name:'Lumen',num:'03',tag:'Light, space and clarity in perfect balance.',img:'lumen',gallery:['lumen','living','multiroom','detail'],
     philosophy:'Light, space and clarity define every decision. Soft transitions and integrated light create a calm and effortless atmosphere, where technology quietly disappears.',
-    f1:{label:'Design',title:'Clarity in every detail',text:'Light, structure and architecture work as one to create a space defined by clarity and calm. Every element is carefully considered, allowing the room to feel open, balanced and effortlessly refined.',img:'living'},
-    f2:{label:'Calm experience',title:'Integrated balance',text:'Light is part of the architecture. Surfaces, transitions and lighting are designed as one, creating a seamless and continuous space that feels calm, balanced and naturally immersive.',img:'lumen'}}
+    f1:{label:'Design',title:'Continuity in every plane',text:'Clean surfaces meet in seamless transitions, allowing the eye to travel across the room without interruption. Technology is concealed within the architecture, preserving the clarity of the surfaces and the openness of the space.',img:'living'},
+    f2:{label:'Experience',title:'Light that opens the room',text:'Indirect light from within the panels gently reveals the room’s volumes and depth. Soft contrasts preserve the feeling of openness, giving the cinema a light, comfortable atmosphere that carries through the viewing experience.',img:'lumen'}},
+  // The five rooms below are ready in text and stay hidden until they have photographs (img).
+  prism:{name:'Prism',num:'04',tag:'Depth in every shift of plane.',img:'',gallery:[],
+    f1:{label:'Design',title:'A wall in relief',text:'Panels sit at different depths and turn at varying angles, giving the walls a pronounced three-dimensional profile. Linear light integrated into the panels traces those changes in direction, picking out the edges where one plane gives way to the next.'},
+    f2:{label:'Experience',title:'A room that unfolds',text:'As the eye moves along the wall, projecting surfaces and recessed sections come into view in succession. The changing rhythm gives the cinema a vivid, contemporary character, with new details emerging as you take in the room.'}},
+  vantage:{name:'Vantage',num:'05',tag:'Direction with a natural flow.',img:'',gallery:[],
+    f1:{label:'Design',title:'A path through the architecture',text:'The panels follow a staggered sequence, giving the room a sense of direction as one surface leads into the next. Light embedded in the planes marks each transition, carrying the eye along the walls in one continuous movement.'},
+    f2:{label:'Experience',title:'The room reveals itself as you move',text:'The composition comes into view gradually as you move through the cinema. Each step reveals a different relationship between the surfaces, creating a gentle sense of progression that makes the room feel inviting and instinctive to navigate.'}},
+  mirage:{name:'Mirage',num:'06',tag:'Geometry that plays with perception.',img:'',gallery:[],
+    f1:{label:'Design',title:'Unexpected angles',text:'Inclined planes intersect at unexpected angles, and subtle offsets make adjoining surfaces appear to shift against one another. The resulting asymmetry gives the room a sense of movement that changes with the viewing angle.'},
+    f2:{label:'Experience',title:'Edges that fade',text:'Diffused light spills across the angled surfaces and softens the boundaries between them. From one position a junction reads clearly, while from another it fades into the surrounding plane, giving the room an elusive sense of depth.'}},
+  aura:{name:'Aura',num:'07',tag:'Refinement in the smallest details.',img:'',gallery:[],
+    f1:{label:'Design',title:'Detail in a quieter register',text:'Fine details across the panels introduce a gentle rhythm to the continuous surfaces. The detailing is deliberately restrained, keeping the composition cohesive while giving the eye something to discover up close.'},
+    f2:{label:'Experience',title:'An atmosphere of ease',text:'Discreet lighting follows the surfaces, so transitions remain soft and the room feels evenly composed. The quiet interplay of detail and light creates a welcoming, relaxed atmosphere from the moment you arrive.'}},
+  strata:{name:'Strata',num:'08',tag:'Depth held in order.',img:'',gallery:[],
+    f1:{label:'Design',title:'Layers with a clear structure',text:'A regular sequence of vertical panels gives the room a steady rhythm. The planes overlap subtly, introducing depth while preserving the order of the composition.'},
+    f2:{label:'Experience',title:'A solid, quiet presence',text:'Light set between the planes reveals the separation between layers a little at a time. The rhythm remains steady as the depth comes into view, giving the cinema a grounded, timeless character.'}}
 };
+// Rooms are hidden for now (no room pages, no links). To bring them back, use:
+// const LIVE = Object.fromEntries(Object.entries(ROOMS).filter(([k,r])=>r.img));
+const LIVE = {};
 
 const PROJECTS = {
   skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
-    introTitle:'Engineered for immersion',intro:'Every detail is engineered to disappear into the experience. From architectural integration to acoustic precision, lighting and image performance, every decision serves one purpose: creating complete cinematic immersion.',
-    d1:{title:'Performance without compromise',text:'Every component is selected, calibrated and fine-tuned to deliver exceptional picture quality, balanced acoustics and effortless control. Performance remains consistent and precise in every detail.',img:'sky1'},
-    d2:{title:'Precision in every detail',text:'Every material, finish and technical element is considered as part of a single architectural vision. Design and technology exist in harmony, creating an experience that feels timeless and completely immersive.',img:'sky3'}},
+    introTitle:'A room with a secret',intro:'In Carvoeiro, Skyfall brings together a private cinema and two garages shaped by the world of 007. In the cinema, a backlit geometric ceiling sets the scene. Leather reclining seats conceal illuminated cocktail compartments, while a third row rises from the floor when more guests arrive.',
+    detailsTitle:'Details make the story',
+    details:[['Ceiling & light','A backlit geometric ceiling gives the room its unmistakable 007 character.'],
+      ['Seating','Reclining leather seats conceal individual cocktail bars. A third row rises from the floor when the occasion calls for it.'],
+      ['The bar','A mirrored counter and backlit wall turn the rear of the room into a destination of its own.']],
+    contact:'Tell us about the space you have in mind. We can discuss the possibilities and invite you to experience one of our rooms in person.'},
   'wine-theatre':{name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine',type:'Cinema & tasting room',gallery:['wine','sky3','sky1','sky4'],
-    introTitle:'Designed around ritual',intro:'Every detail is shaped around the rhythm of gathering. Wine, cinema, lighting and architecture become part of a single experience that feels warm, balanced and intentional.',
-    d1:{title:'Made for shared moments',text:'More than a cinema, Wine Theatre becomes a place for conversation, tasting and connection. Every detail supports experiences that unfold naturally, from intimate evenings to memorable celebrations.',img:'wine'},
-    d2:{title:'Crafted as one experience',text:'Materials, acoustics, lighting and technology are conceived as one architectural composition. The result is a space where technology disappears, leaving only comfort, atmosphere and timeless design.',img:'sky3'}}
+    introTitle:'Cinema with a secret',intro:'Behind the screen lies a private wine cellar. A movable wall transforms this intimate cinema into a space for tasting, revealing climate-controlled wine storage and a discreet counter. Backlit walnut latticework and cream reclining chairs give the room its character.',
+    detailsTitle:'Designed to reveal',
+    details:[['Backlit walnut','Backlit walnut latticework evokes a wine cellar, wrapping the cinema in a warm, intimate glow.'],
+      ['A hidden cellar','The screen moves aside to reveal climate-controlled wine storage and a counter for tasting.'],
+      ['Cinema comfort','Cream reclining chairs bring contrast to the charcoal room, while acoustic panels give every scene its clarity.']]}
 };
 
 const SERVICES = {
@@ -515,21 +540,21 @@ const SERVICES = {
   'image-and-sound':{num:'02',name:'Image & Sound',tag:'Designed to be seen. Created to be felt.',img:'living',
     desc:'Beyond the cinema room, we bring image and sound into every space, seamlessly integrated, beautifully designed and made to be lived.'},
   'home-automation':{num:'03',name:'Home Automation',tag:'Invisible technology. Effortless living.',img:'seating',
-    desc:'Technology that understands how you live. Home automation that turns complexity into comfort through design, intelligence and precision.'}
+    desc:'Lighting, climate, security and entertainment brought together in one simple control, tailored to your routines and discreetly integrated into the architecture.'}
 };
 const SOUND = [
-  ['Multi Room Audio','multiroom','Seamless sound across every space, designed to follow your lifestyle and enhance every moment at home.'],
-  ['Outdoor Cinema','outdoor','Cinematic experiences beyond walls, designed to perform beautifully in open-air environments.'],
-  ['Living Cinema','living','A refined integration of cinema into everyday spaces, where design and performance coexist naturally.'],
-  ['Hi-Fi','lumen','Pure listening experiences crafted for those who value precision, depth and musicality.']];
+  ['Multi Room','multiroom','One home, many moods. Music moves naturally between spaces, each with its own rhythm.'],
+  ['Outdoor','outdoor','Take the big screen outside, where the setting becomes part of the story.'],
+  ['Living','living','A screen when you want it. A living room that still feels like yours.'],
+  ['Hi-Fi','lumen','Hear the texture, depth and detail of every recording, in a space made for listening.']];
 const HIFI = [
-  ['Amplification','The heart of every system.','High-quality amplifiers deliver control, detail and dynamic range, allowing music to breathe with emotion and precision.'],
-  ['Loudspeakers','Where design meets performance.','From sculptural floor-standing speakers to discreet wall or in-ceiling models, we select and tune each pair to your space and personal taste.'],
-  ['Digital & streaming','Music, simplified.','The same purity of sound through advanced digital sources and streaming platforms, integrated with your home network and multi-room systems.']];
+  ['Amplification','The heart of every system.','Control and dynamic range bring out the power and detail in every recording.'],
+  ['Loudspeakers','Where design meets performance.','From sculptural floor-standing models to discreet built-ins, each pair is chosen for the room.'],
+  ['Digital & streaming','Music, simplified.','Your collection and streaming services in one place, with simple access and uncompromised sound.']];
 const SMART = [
-  ['Network','network','The foundation behind every seamless experience.'],
-  ['Security','security','Protection, designed to be felt, not seen.'],
-  ['Home Control','homecontrol','Every interaction, simplified.']];
+  ['Network','network','A reliable connection supports everything from streaming and video calls to the systems that run your home.'],
+  ['Security','security','Keep an eye on your home with cameras, access control and alerts in one place.'],
+  ['Home Control','homecontrol','Adjust lighting, climate and shades from a simple interface or with a single touch.']];
 const CINEMA_PRINCIPLES = [
   ['Architectural precision','Every room begins with proportion, scale and materiality, integrating sound and image into the architecture from the start.'],
   ['Acoustic artistry','Absorption, diffusion and balance are carefully calibrated to create immersive, controlled and effortless sound.'],
@@ -556,9 +581,8 @@ const PRINCIPLES = [
 // Team: add one line per person. Put the photo in img/team/ (portrait, 4:5, ~1000x1250px).
 const TEAM = [
   {name:'Henrique Pinto', role:'CEO', photo:''},
-  {name:'Name Surname', role:'Role', photo:''},
-  {name:'Name Surname', role:'Role', photo:''},
-  {name:'Name Surname', role:'Role', photo:''},
+  {name:'Marta Costa', role:'CDO', photo:''},
+  {name:'João Vitoriano', role:'CTO', photo:''},
 ];
 const PARTNERS = [
   ['Trinnov','sky1','The benchmark in immersive audio processing and precision room optimisation.'],
@@ -582,8 +606,8 @@ const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function hero({img,eyebrow,title,lede,cta,center}){
   return `<section class="hero${center?' center':''}"><img src="${img.includes('/')?img:I(img)}" alt="" fetchpriority="high">
   <div class="wrap"><div class="hero-grid">
-    <div class="stack" style="gap:14px">${eyebrow?`<span class="eyebrow" style="color:var(--white)">${eyebrow}</span>`:''}<h1 class="display d1">${title}</h1></div>
-    ${lede||cta?`<div class="stack" style="gap:14px;${center?'align-items:center':''}">${lede?`<p class="lede" style="margin:0">${lede}</p>`:''}${cta||''}</div>`:''}
+    <div class="stack" style="gap:14px">${eyebrow?`<span class="eyebrow" style="color:var(--white)">${eyebrow}</span>`:''}<h1 class="display d1">${title}</h1>${lede?`<p class="lede" style="margin:0">${lede}</p>`:''}</div>
+    ${cta?`<div class="stack" style="gap:14px;${center?'align-items:center':''}">${cta}</div>`:''}
   </div></div></section>`;
 }
 function cards(list,cols){
@@ -593,9 +617,9 @@ function showrooms(){
   return `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our showrooms</span><h2 class="display d2">Experience it in person</h2></div></div>
       <div class="shows">
-        <div><h3>Porto Lab</h3><p>A space for exploration, where technology, design and innovation come together.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
-        <div><h3>Cascais</h3><p>Experience our cinema environments in a fully immersive setting, designed to showcase every detail.</p><p>Av. Marginal 8720, Loja 4, 2750-427 Cascais</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
-        <div><h3>Algarve</h3><p>A refined space for private demonstrations, where comfort, performance and design come together.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
+        <div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
+        <div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
+        <div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
       </div>
     </div></section>`;
 }
@@ -608,7 +632,7 @@ function enquiry(subject,title,o={}){
     <div class="stack"><span class="eyebrow">${o.eyebrow||'Your space. Our signature.'}</span>
       <h2 class="display d2">${title}</h2>
       <p class="body" style="margin:0">${o.text||'Every space is unique. Tell us about yours and we will prepare a first proposal and invite you to experience a room in one of our showrooms.'}</p>
-      <p style="margin:0;font-size:14px;color:var(--mute-d)">Prefer to talk? <span style="color:var(--white);user-select:all">${PHONE}</span></p>
+      <p style="margin:0;font-size:14px;color:var(--mute-d)">Prefer to talk? <a href="tel:${PHONE.replace(/\s/g,'')}" style="color:var(--white)">${PHONE}</a></p>
     </div>
     <form class="enqform" novalidate>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
@@ -623,8 +647,7 @@ function enquiry(subject,title,o={}){
 }
 function partnersBand(){
   return `<section class="band on-char"><div class="wrap">
-    <div class="shead"><div><span class="eyebrow">Partners in perfection</span><h2 class="display d2">World-leading brands</h2></div>
-    <p class="body" style="margin:0;max-width:44ch">We partner with brands known for craftsmanship, innovation and design.</p></div>
+    <div class="shead"><div><span class="eyebrow">Partners in perfection</span><h2 class="display d2">World-leading brands</h2></div></div>
     <div class="pgrid">${PARTNERS.map(p=>`<div class="pcard"><div class="ph"><img src="${I(p[1])}" alt="${p[0]}" loading="lazy"></div><b>${p[0]}</b><p>${p[2]}</p></div>`).join('')}</div>
   </div></section>`;
 }
@@ -645,15 +668,14 @@ home(){
       <div class="rooms">${Object.entries(SERVICES).map(([k,v])=>`<a class="rcard" href="#${k}"><img src="${I(v.img)}" alt="${v.name}" loading="lazy"><span class="num">${v.num}</span><div class="meta"><h3>${v.name}</h3><p>${v.tag}</p><span class="link" style="min-height:32px">Discover ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">The process</span><h2 class="display d2">From first idea to first screening</h2></div>
-      <p class="body" style="margin:0;max-width:40ch">One team accompanies every project, so nothing is lost between design, engineering and installation.</p></div>
+      <div class="shead"><div><span class="eyebrow">The process</span><h2 class="display d2">From first idea to first screening</h2></div></div>
       ${steps(STEPS)}
     </div></section>`
   + `<section class="chapter"><img src="${I('wine')}" alt="" loading="lazy">
       <div class="wrap"><div class="chapter-in">
-        <span class="eyebrow">Beyond the collection</span>
-        <h2 class="display d2">Looking for something entirely your own?</h2>
-        <p>Our signature rooms are a starting point. When a space asks for more, we design it from a blank page: your architecture, your rituals, one room that exists nowhere else.</p>
+        <span class="eyebrow">Consexto Projects</span>
+        <h2 class="display d2">A room entirely your own</h2>
+        <p>We go beyond predefined concepts. Every space begins with a unique vision, shaped by character, intention and precision. The result is an environment designed exclusively for the way you live.</p>
         <a class="link" href="#projects">See our projects ${arrow}</a>
       </div></div>
     </section>`
@@ -670,41 +692,35 @@ home(){
 },
 
 about(){
-  return hero({img:'about',eyebrow:'About us',title:'Technology, made invisible',lede:'Our mission is to integrate timeless design with intelligent technology, creating environments that elevate the way people live.'})
+  return hero({img:'about',eyebrow:'Technology, Made Invisible',title:'About us'})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
-      <div class="stack"><span class="eyebrow">Who we are</span><h2 class="display d2">Technology should enhance how we live. Not dominate it.</h2></div>
+      <div class="stack"><span class="eyebrow">Who we are</span><h2 class="display d2">Designed for the Way You Live</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)">
-        <p class="body" style="margin:0">At Consexto, we create harmony between innovation and architecture. Every project begins with understanding how you live and what inspires you, ensuring every detail has purpose.</p>
-        <p class="body" style="margin:0">Image, sound, light and intelligent control are seamlessly integrated to simplify, elevate and enrich everyday living.</p>
-        <p class="body" style="margin:0">The result is technology that disappears into the architecture, leaving only comfort, emotion and spaces that simply feel right.</p>
+        <p class="body" style="margin:0">At Consexto, every project begins with understanding how you live and what inspires you. Our team brings architecture and technology together so every detail has purpose.</p>
+        <p class="body" style="margin:0">Image, sound, light and intelligent control are integrated into the space to make everyday living simpler, more comfortable and more engaging.</p>
       </div>
     </div></section>`
-  + `<section class="band"><div class="wrap statement">
-      <span class="eyebrow">Our values</span>
-      <p>Design with purpose. Technology with intention. We design technology to disappear, to exist only as comfort, atmosphere and experience.</p>
-    </div></section>`
-  + `<section class="band tight on-char"><div class="wrap">
+  + `<section class="band tight on-mist"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our process</span><h2 class="display d2">How a project unfolds</h2></div></div>
       ${steps(STEPS)}
     </div></section>`
   + `<section class="band"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our team</span><h2 class="display d2">Different people. One vision.</h2></div>
-      <p class="body" style="margin:0;max-width:44ch">Every extraordinary space begins with the people behind it. Designers, engineers and specialists working together to create seamless experiences where architecture and technology become one.</p></div>
+      <p class="body" style="margin:0;max-width:44ch">Every extraordinary space begins with the people behind it. Our team works together to bring architecture and technology into one seamless experience.</p></div>
       <div class="team">${TEAM.map(m=>`<figure class="member"><div class="mph">${m.photo?`<img src="${m.photo}" alt="${m.name}" loading="lazy">`:`<svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="36" r="15"/><path d="M12 100c0-18 12.5-30 28-30s28 12 28 30"/></svg>`}</div><figcaption><b>${m.name}</b><span>${m.role}</span></figcaption></figure>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our showrooms</span><h2 class="display d2">Experience it in person</h2></div></div>
       <div class="shows">
-        <div><h3>Porto Lab</h3><p>A space for exploration, where technology, design and innovation come together.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
-        <div><h3>Cascais</h3><p>Experience our cinema environments in a fully immersive setting, designed to showcase every detail.</p><p>Av. Marginal 8720, Loja 4, 2750-427 Cascais</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
-        <div><h3>Algarve</h3><p>A refined space for private demonstrations, where comfort, performance and design come together.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
       </div>
-    </div></section>`
-  + partnersBand();
+    </div></section>`;
 },
 
 services(){
-  return hero({img:'img/hlumen.webp',eyebrow:'Services',title:'Integrated, by design',lede:'Image, sound and intelligence, designed with the architecture and calibrated to disappear into the space.'})
+  return hero({img:'img/hlumen.webp',eyebrow:'Services',title:'Integrated, by design',lede:'Image, sound and control, designed with the architecture and integrated into the space.'})
   + Object.entries(SERVICES).map(([k,v],i)=>`<section class="band${i%2?' on-char':''}"><div class="wrap split">
       ${i%2?'':`<a class="ph" href="#${k}" style="aspect-ratio:16/11"><img src="${I(v.img)}" alt="${v.name}" loading="lazy"></a>`}
       <div class="txt"><span class="eyebrow">${v.num} / 03</span><h2 class="display d2">${v.name}</h2>
@@ -718,58 +734,52 @@ services(){
 },
 
 'image-and-sound'(){
-  return hero({img:'img/hlumen.webp',eyebrow:'Services · 02',title:'Image & Sound',lede:'Designed to be seen. Created to be felt.',cta:'<div style="margin-top:6px"><a class="btn" href="#solutions">Explore</a></div>'})
+  return hero({img:'img/hlumen.webp',title:'Image & Sound',lede:'Designed to be seen. Created to be felt.'})
   + `<section class="band on-light"><div class="wrap statement">
       <span class="eyebrow">Image and sound</span>
-      <p>Beyond the cinema room, we bring image and sound into every space, seamlessly integrated, beautifully designed and made to be lived.</p>
+      <p>Beyond the cinema room, image and sound become part of every space, seamlessly integrated into the architecture and designed around the way you live.</p>
     </div></section>`
   + `<section class="band"><div class="wrap split">
       <div class="ph" style="aspect-ratio:4/5"><img src="${I('sky2')}" alt="Loudspeaker detail" loading="lazy"></div>
       <div class="txt"><span class="eyebrow">Our approach</span><h2 class="display d2">Beyond entertainment. Into experience.</h2>
-        <p class="body" style="margin:0">At Consexto, technology enhances architecture, never competing with it.</p>
-        <p class="body" style="margin:0">Every project begins with the space and the way it will be lived. Image, sound, lighting and intelligent control are seamlessly integrated to create intuitive, refined solutions.</p>
-        <p class="body" style="margin:0">The result is a living experience where comfort, performance and design exist in harmony.</p></div>
+        <p class="body" style="margin:0">Every project begins with the space and the way it will be lived in. Image, sound and control are planned together, so each system feels intuitive and sits naturally within the architecture.</p></div>
     </div></section>`
   + `<section class="band on-char" id="solutions"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Our solutions</span><h2 class="display d2">Image and sound, in every space</h2></div></div>
+      <div class="shead"><div><span class="eyebrow">Our solutions</span><h2 class="display d2">From every room to the open air</h2></div></div>
       ${cards(SOUND,4)}
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
-      <div class="split" style="align-items:start;margin-bottom:clamp(40px,5vw,72px)">
+      <div class="split" style="align-items:end;margin-bottom:clamp(40px,5vw,72px)">
         <div class="stack"><span class="eyebrow">Hi-Fi</span><h2 class="display d2">Where sound becomes experience</h2></div>
-        <div class="stack">
-          <p class="body" style="margin:0">High-fidelity sound reproduces music exactly as it was recorded, nothing added, nothing lost. It is the pursuit of absolute clarity, balance and depth through meticulously chosen components, precise tuning and acoustic harmony.</p>
-          <p class="body" style="margin:0">We design and integrate Hi-Fi systems that match your lifestyle and architecture, combining technical mastery with visual elegance.</p>
-        </div>
+        <p class="body" style="margin:0">Hi-Fi reveals the detail and emotion in every recording. We select and tune each system for your room and the way you listen.</p>
       </div>
       <div class="trio">${HIFI.map(x=>`<div><h3>${x[0]}</h3><p style="color:var(--ink)">${x[1]}</p><p>${x[2]}</p></div>`).join('')}</div>
     </div></section>`
   + partnersBand()
-  + enquiry('Image & Sound','Experience it for yourself',{eyebrow:'Visit our showroom',text:'Visit our showroom and discover how image and sound transform everyday living.'});
+  + enquiry('Image & Sound','Experience it for yourself',{eyebrow:'Visit our showroom',text:'Visit one of our showrooms and discover how image and sound can become part of everyday living.'});
 },
 
 'home-automation'(){
-  return hero({img:'seating',eyebrow:'Services · 03',title:'Home Automation',lede:'Invisible technology. Effortless living.',cta:'<div style="margin-top:6px"><a class="btn" href="#solutions">Explore</a></div>'})
+  return hero({img:'seating',title:'Home Automation',lede:'Invisible technology. Effortless living.'})
   + `<section class="band on-light"><div class="wrap statement">
       <span class="eyebrow">Intelligence in motion</span>
-      <p>Technology that understands how you live. At Consexto, home automation is about simplicity, turning complexity into comfort through design, intelligence and precision.</p>
+      <p>Lights dim for the evening. The temperature is ready when you return. One simple control brings the house together, tailored to your routines and discreetly integrated into its architecture.</p>
     </div></section>`
   + `<section class="band"><div class="wrap split">
       <div class="txt"><span class="eyebrow">Home automation</span><h2 class="display d2">Beauty in control</h2>
-        <p class="body" style="margin:0">Every action becomes effortless. Lighting, climate, security and entertainment work in harmony, responding naturally to the way you live.</p>
-        <p class="body" style="margin:0">Technology fades into the background, leaving only comfort, balance and the confidence that everything simply works.</p>
-        <p class="body" style="margin:0">Every system is thoughtfully integrated into your architecture, adapting to your lifestyle with precision and never demanding your attention.</p></div>
+        <p class="body" style="margin:0">Lighting, climate, security and entertainment can be adjusted from one interface. Everyday routines can be set to happen automatically, so the house responds without asking for your attention.</p>
+        <p class="body" style="margin:0">Controls and sensors are planned with the architecture, keeping the technology discreet and easy to use.</p></div>
       <div class="ph" style="aspect-ratio:4/5"><img src="${I('room80')}" alt="Entrance with integrated control" loading="lazy"></div>
     </div></section>`
   + `<section class="band on-char" id="solutions"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Our solutions</span><h2 class="display d2">Connected. Controlled. Secure.</h2></div></div>
+      <div class="shead"><div><span class="eyebrow">Our solutions</span><h2 class="display d2">One home, working together</h2></div></div>
       ${cards(SMART,3)}
     </div></section>`
-  + enquiry('Home Automation','Intelligence, made simple',{eyebrow:'Visit our showroom',text:'Discover how intelligent automation transforms everyday living with effortless comfort and control.'});
+  + enquiry('Home Automation','Intelligence, made simple',{eyebrow:'Visit our showroom',text:'Discover how a home responds to your routines, with lighting, climate and control in your hands.'});
 },
 
 'home-cinema'(){
-  return hero({img:'img/hforma.webp',eyebrow:'Services · 01',title:'Home Cinema',lede:'A decade of perfection. Designed around you.',cta:'<div style="margin-top:6px"><a class="btn" href="#collection">Explore</a></div>'})
+  return hero({img:'img/hforma.webp',title:'Home Cinema',lede:'A decade of perfection. Designed around you.'})
   + `<section class="band on-light"><div class="wrap statement">
       <span class="eyebrow">The concept</span>
       <p>For years, Consexto has refined the art of home cinema, shaping light, sound and materials into immersive environments. Every project is approached as an architectural exercise, where technology is integrated with intention and every detail contributes to the experience.</p>
@@ -777,13 +787,11 @@ services(){
   + `<section class="band"><div class="wrap split">
       <div class="ph" style="aspect-ratio:4/5"><img src="${I('detail')}" alt="Private cinema detail" loading="lazy"></div>
       <div class="txt"><span class="eyebrow">The vision</span><h2 class="display d2">The pursuit of the perfect room</h2>
-        <p class="body" style="margin:0">For over fifteen years, Consexto has designed and built some of Europe's most refined private cinemas.</p>
-        <p class="body" style="margin:0">Through this journey, a set of recurring principles emerged: geometry, proportion, texture and light.</p>
-        <p class="body" style="margin:0">These principles continue to shape every cinema we create, balancing performance, aesthetics and the way each client chooses to live.</p></div>
+        <p class="body" style="margin:0">Geometry sets the rhythm of a room. Proportion, texture and light give it character. Together, we create a private cinema with a distinct sense of place and a clear purpose: to draw you into the film.</p></div>
     </div></section>`
   + `<section class="band on-char" id="collection"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">The collection</span><h2 class="display d2">Three signature rooms</h2></div></div>
-      <div class="rooms">${Object.entries(ROOMS).map(([k,r])=>`<a class="rcard" href="#${k}"><img src="${I(r.img)}" alt="${r.name} cinema room" loading="lazy"><span class="num">${r.num}</span><div class="meta"><h3>${r.name}</h3><p>${r.tag}</p><span class="link" style="min-height:32px">Discover more ${arrow}</span></div></a>`).join('')}</div>
+      <div class="shead"><div><span class="eyebrow">Our projects</span><h2 class="display d2">Private cinemas by Consexto</h2></div><a class="link" href="#projects">All projects ${arrow}</a></div>
+      <div class="rooms two">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">The philosophy</span><h2 class="display d2">What every room shares</h2></div></div>
@@ -795,21 +803,20 @@ services(){
 },
 
 projects(){
-  return hero({img:'skyfall',eyebrow:'Projects',title:'Where every room becomes a signature',lede:'No templates. No repetition. Only environments designed with purpose, precision and individuality.'})
+  return hero({img:'skyfall',eyebrow:'Projects',title:'Explore the spaces behind our work'})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
-      <div class="stack"><span class="eyebrow">What we do</span><h2 class="display d2">Crafted without compromise</h2></div>
+      <div class="stack"><span class="eyebrow">What we do</span><h2 class="display d2">Shaped by the space</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)">
-        <p class="body" style="margin:0">Every project begins with a vision. Yours. From the first idea to the final detail, every decision is shaped around your space, your lifestyle and your aspirations.</p>
-        <p class="body" style="margin:0">Internationally recognised for design, innovation and craftsmanship, our work continues to redefine the standards of private cinema.</p>
+        <p class="body" style="margin:0">Every project begins with a place and the people who live there. We shape cinema, sound and control around the architecture, creating spaces that belong to the home and the way it is lived.</p>
       </div>
     </div></section>`
   + `<section class="band"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Portfolio</span><h2 class="display d2">Selected projects</h2></div></div>
-      <div class="rooms" style="grid-template-columns:repeat(2,minmax(0,1fr))">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
+      <div class="shead"><div><span class="eyebrow">Portfolio</span><h2 class="display d2">Our projects</h2></div></div>
+      <div class="rooms two">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="band on-char"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">How we work</span><h2 class="display d2">Designed once. For you.</h2></div></div>${steps(BESPOKE_STEPS)}</div></section>`
-  + enquiry('A custom project','Begin your project');
+      <div class="shead"><div><span class="eyebrow">How we work</span><h2 class="display d2">Behind every project</h2></div></div>${steps(BESPOKE_STEPS)}</div></section>`
+  + enquiry('A custom project','Begin your project',{text:'Tell us about your home and what you would like to create. We can discuss the possibilities and arrange a visit to one of our showrooms.'});
 },
 
 contact(){
@@ -817,7 +824,7 @@ contact(){
   + enquiry('Not sure yet','Start your project')
   + `<section class="band on-light"><div class="wrap"><div class="shows">
       <div><h3>Porto Lab</h3><p>Av. da Boavista 3769 L29/30</p><p>4100-139 Porto, Portugal</p><p style="user-select:all">${PHONE}</p></div>
-      <div><h3>Cascais</h3><p>Immersive cinema showroom. Visits by appointment.</p></div>
+      <div><h3>Lisboa</h3><p>Private cinema showroom. Visits by appointment.</p></div>
       <div><h3>Algarve</h3><p>Private demonstrations. Visits by appointment.</p></div>
     </div></div></section>`;
 }
@@ -837,13 +844,9 @@ function heroHome(){
     <div class="hh-inner">
       <div class="wrap hh-center">
         <span class="eyebrow">Consexto</span>
-        <h1 class="display d1 hh-title">Creativity x Technology</h1>
+        <h1 class="display d1 hh-title">Designed around experience</h1>
         <p class="lede hh-lede"><span class="hero-desc">Cinema, sound and technology, seamlessly<br class="lg-br"> integrated into everyday living.</span></p>
-        <div class="hh-cta"><a class="btn" href="#home-cinema" style="min-height:40px;padding:0 20px">Discover our world</a></div>
-      </div>
-      <div class="wrap hh-bar">
-        <div class="hh-rooms" role="tablist" aria-label="Services and projects">${items.map((it,i)=>`<button type="button" class="hh-room${i===0?' on':''}${it.bespoke?' is-bespoke':''}" data-i="${i}" role="tab" aria-selected="${i===0}"><span class="hh-meta"><span class="hh-n">${it.num}</span><span class="hh-name">${it.name}</span></span><span class="hh-prog"><i></i></span></button>`).join('')}</div>
-        <a class="hh-view link" href="${items[0].href}" id="hh-view">${items[0].label} <span class="ar"></span></a>
+        <div class="hh-cta"><a class="btn" href="#services" style="min-height:40px;padding:0 20px">Explore</a></div>
       </div>
     </div>
   </section>`;
@@ -852,30 +855,24 @@ let hhTimer=null;
 function startHero(){
   clearInterval(hhTimer);
   const root=app.querySelector('.hh'); if(!root) return;
-  const items=heroItems();
-  const slides=[...root.querySelectorAll('.hh-slide')], btns=[...root.querySelectorAll('.hh-room')], view=root.querySelector('#hh-view');
+  const slides=[...root.querySelectorAll('.hh-slide')];
   let i=0;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const go=n=>{i=(n+slides.length)%slides.length;
-    slides.forEach((s,j)=>s.classList.toggle('on',j===i));
-    btns.forEach((b,j)=>{b.classList.remove('on');b.setAttribute('aria-selected',j===i);void b.offsetWidth;if(j===i)b.classList.add('on')});
-    view.href=items[i].href; view.firstChild.textContent=items[i].label+' ';};
-  const restart=()=>{clearInterval(hhTimer); if(!reduce) hhTimer=setInterval(()=>go(i+1),6500)};
-  btns.forEach((b,j)=>b.addEventListener('click',()=>{go(j);restart()}));
-  go(0); restart();
+  const go=n=>{i=(n+slides.length)%slides.length; slides.forEach((s,j)=>s.classList.toggle('on',j===i));};
+  go(0); if(!reduce) hhTimer=setInterval(()=>go(i+1),6500);
 }
 
 function projectPanel(k){
   const p = PROJECTS[k];
   return `<div class="fpanel"><div class="ph"><img src="${I(p.img)}" alt="${p.name}, ${p.type.toLowerCase()}" loading="lazy"></div>
     <div class="txt"><h3 class="display d3">${p.name}</h3><p style="margin:0;color:var(--mute-d)">${p.tag}</p>
-    <dl><div><dt>${p.type}</dt><dd><b>${p.introTitle}</b>${p.intro}</dd></div><div><dt>The detail</dt><dd><b>${p.d1.title}</b>${p.d1.text}</dd></div></dl>
+    <dl><div><dt>${p.type}</dt><dd><b>${p.introTitle}</b>${p.intro}</dd></div><div><dt>Signature detail</dt><dd><b>${p.details[0][0]}</b>${p.details[0][1]}</dd></div></dl>
     <div style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center"><a class="btn" href="#${k}">Discover ${p.name}</a><a class="link" href="#projects">All projects ${arrow}</a></div></div></div>`;
 }
 
 function roomView(k){
-  const r = ROOMS[k], keys = Object.keys(ROOMS), nx = keys[(keys.indexOf(k)+1)%keys.length];
-  return hero({img:r.img,eyebrow:`Home Cinema · ${r.num}`,title:r.name,lede:r.tag,cta:'<div style="margin-top:6px"><a class="btn" href="#enquire" style="min-height:40px;padding:0 20px">Enquire</a></div>'})
+  const r = LIVE[k], keys = Object.keys(LIVE), nx = keys[(keys.indexOf(k)+1)%keys.length];
+  return hero({img:r.img,eyebrow:'The Concin Collection',title:r.name,lede:r.tag})
   + `<section class="band on-light"><div class="wrap statement"><span class="eyebrow">The design philosophy</span><p>${r.philosophy}</p></div></section>`
   + `<section class="band tight" id="gallery"><div class="wrap"><div class="shead"><div><span class="eyebrow">Gallery</span><h2 class="display d2">${r.name}, in detail</h2></div></div>${galleryBlock(r.gallery)}</div></section>`
   + `<section class="band"><div class="wrap stack" style="gap:clamp(48px,5.5vw,80px)">
@@ -898,28 +895,20 @@ function roomView(k){
     </div></section>`
   + `<section class="band tight on-char"><div class="wrap"><div class="shead"><div><span class="eyebrow">The process</span><h2 class="display d2">Your ${r.name}, step by step</h2></div></div>${steps(STEPS)}</div></section>`
   + enquiry('Home Cinema',`Imagine ${r.name} in your home`)
-  + `<div class="wrap"><a class="next" href="#${nx}"><span class="eyebrow">Next room</span><b>${ROOMS[nx].name}</b></a></div>`;
+  + `<div class="wrap"><a class="next" href="#${nx}"><span class="eyebrow">Next room</span><b>${LIVE[nx].name}</b></a></div>`;
 }
 
 function projectView(k){
   const p = PROJECTS[k], keys = Object.keys(PROJECTS), nx = keys[(keys.indexOf(k)+1)%keys.length];
-  return hero({img:p.img,eyebrow:`Project · ${p.type}`,title:p.name,lede:p.tag,cta:'<div style="margin-top:6px"><a class="btn" href="#enquire" style="min-height:40px;padding:0 20px">Enquire</a></div>'})
+  return hero({img:p.img,title:p.name,lede:p.tag})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
       <div class="stack"><span class="eyebrow">The project</span><h2 class="display d2">${p.introTitle}</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)"><p class="body" style="margin:0">${p.intro}</p></div>
     </div></section>`
   + `<section class="band tight" id="gallery"><div class="wrap"><div class="shead"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div>${galleryBlock(p.gallery)}</div></section>`
-  + `<section class="band"><div class="wrap"><div class="shead"><div><span class="eyebrow">Design details</span><h2 class="display d2">Built into the architecture</h2></div></div>
-      <div class="trio">${PRINCIPLES.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>`
-  + `<section class="band on-char"><div class="wrap stack" style="gap:clamp(48px,5.5vw,80px)">
-      <div class="split"><div class="ph" style="aspect-ratio:5/4"><img src="${I(p.d1.img)}" alt="" loading="lazy"></div>
-        <div class="txt"><span class="eyebrow">Detail 01</span><h2 class="display d2">${p.d1.title}</h2><p class="body" style="margin:0">${p.d1.text}</p></div></div>
-      <div class="split"><div class="txt"><span class="eyebrow">Detail 02</span><h2 class="display d2">${p.d2.title}</h2><p class="body" style="margin:0">${p.d2.text}</p></div>
-        <div class="ph" style="aspect-ratio:5/4"><img src="${I(p.d2.img)}" alt="" loading="lazy"></div></div>
-    </div></section>`
-  + partnersBand()
-  + `<section class="band tight on-light"><div class="wrap"><div class="shead"><div><span class="eyebrow">The process</span><h2 class="display d2">How it came to life</h2></div></div>${steps(BESPOKE_STEPS)}</div></section>`
-  + enquiry('A custom project','Begin your project')
+  + `<section class="band on-light"><div class="wrap"><div class="shead"><div><span class="eyebrow">Design details</span><h2 class="display d2">${p.detailsTitle}</h2></div></div>
+      <div class="trio">${p.details.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>`
+  + enquiry('A custom project','Begin your project',p.contact?{text:p.contact}:{})
   + `<div class="wrap"><a class="next" href="#${nx}"><span class="eyebrow">Next project</span><b>${PROJECTS[nx].name}</b></a></div>`;
 }
 
@@ -942,7 +931,7 @@ function render(){
   if (SECTIONS.has(h) && current){ const el=document.getElementById(h); if(el){ if(lenis) lenis.scrollTo(el,{offset:-84}); else el.scrollIntoView({behavior:'smooth'}); } closeMenus(); return; }
   let html, nav = h;
   if (VIEWS[h]) html = VIEWS[h]();
-  else if (ROOMS[h]) { html = roomView(h); nav = 'services'; }
+  else if (LIVE[h]) { html = roomView(h); nav = 'services'; }
   else if (PROJECTS[h]) { html = projectView(h); nav = 'projects'; }
   else { h='home'; html = VIEWS.home(); }
   if (['services','home-cinema','image-and-sound','home-automation'].includes(h)) nav = 'services';
@@ -951,7 +940,7 @@ function render(){
   app.innerHTML = html;
   document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('is-current',a.dataset.nav===nav));
   const names = {home:'Consexto',about:'About · Consexto','home-cinema':'Home Cinema · Consexto',services:'Services · Consexto','image-and-sound':'Image & Sound · Consexto','home-automation':'Home Automation · Consexto',projects:'Projects · Consexto',contact:'Contact · Consexto'};
-  document.title = names[h] || ((ROOMS[h]||PROJECTS[h]).name + ' · Consexto');
+  document.title = names[h] || ((LIVE[h]||PROJECTS[h]).name + ' · Consexto');
   closeMenus(); if(lenis) lenis.scrollTo(0,{immediate:true,force:true}); else window.scrollTo(0,0); bind(); setScrolled(); startHero();
 }
 
