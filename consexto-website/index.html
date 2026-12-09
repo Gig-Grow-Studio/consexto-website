@@ -652,9 +652,9 @@ home(){
   + `<section class="chapter"><img src="${I('wine')}" alt="" loading="lazy">
       <div class="wrap"><div class="chapter-in">
         <span class="eyebrow">Consexto Projects</span>
-        <h2 class="display d2">Designed around experience</h2>
+        <h2 class="display d2">Looking for something entirely your own?</h2>
         <p>We go beyond predefined concepts. Every space begins with a unique vision, shaped by character, intention and precision. The result is an environment designed exclusively for the way you live.</p>
-        <a class="link" href="#projects">Explore ${arrow}</a>
+        <a class="link" href="#projects">See our projects ${arrow}</a>
       </div></div>
     </section>`
   + `<section class="band dark-tabs" id="projects-tabs"><div class="wrap">
@@ -837,9 +837,9 @@ function heroHome(){
     <div class="hh-inner">
       <div class="wrap hh-center">
         <span class="eyebrow">Consexto</span>
-        <h1 class="display d1 hh-title">Creativity x Technology</h1>
+        <h1 class="display d1 hh-title">Designed around experience</h1>
         <p class="lede hh-lede"><span class="hero-desc">Cinema, sound and technology, seamlessly<br class="lg-br"> integrated into everyday living.</span></p>
-        <div class="hh-cta"><a class="btn" href="#home-cinema" style="min-height:40px;padding:0 20px">Discover our world</a></div>
+        <div class="hh-cta"><a class="btn" href="#home-cinema" style="min-height:40px;padding:0 20px">Explore</a></div>
       </div>
       <div class="wrap hh-bar">
         <div class="hh-rooms" role="tablist" aria-label="Services and projects">${items.map((it,i)=>`<button type="button" class="hh-room${i===0?' on':''}${it.bespoke?' is-bespoke':''}" data-i="${i}" role="tab" aria-selected="${i===0}"><span class="hh-meta"><span class="hh-n">${it.num}</span><span class="hh-name">${it.name}</span></span><span class="hh-prog"><i></i></span></button>`).join('')}</div>
