@@ -244,6 +244,33 @@ button{font:inherit;color:inherit}
 @media (max-width:860px){.news{grid-template-columns:1fr}}
 
 /* gallery */
+.hgal{position:relative;background:var(--ink)}
+.hgal-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,3.2vw,44px);padding-top:68px}
+.hgal-track{--pad:max(var(--gutter-l), calc((100vw - var(--measure)) / 2));--h:clamp(300px,58vh,640px);display:flex;align-items:flex-start;gap:clamp(14px,1.8vw,26px);height:var(--h);padding-inline:var(--pad);will-change:transform}
+.hg-fig{flex:0 0 auto;height:100%;margin:0;display:flex;flex-direction:column;gap:12px}
+.hg-fig figcaption{line-height:1;white-space:nowrap}
+.hg-item{flex:1;min-height:0;width:100%;padding:0;border:0;background:var(--graphite);overflow:hidden;cursor:zoom-in}
+.hg-fig{--ih:calc(var(--h) - 23px)}
+.hg-fig.w{width:calc(var(--ih) * 1.5)}
+.hg-fig.t{width:calc(var(--ih) * .8)}
+.hg-fig.s{width:var(--ih)}
+.hg-fig.st{--g:clamp(14px,1.8vw,26px);width:calc((var(--ih) - var(--g)) / 2 * 1.5)}
+.hg-stack{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:var(--g)}
+.hg-stack .hg-item{height:100%}
+.hg-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.hg-item:hover img{transform:scale(1.04)}
+.hgal-pin > .wrap{width:100%}
+.hgal-bar{height:1px;background:rgba(252,252,252,.18)}
+.hgal-bar i{display:block;height:100%;background:var(--white);transform:scaleX(0);transform-origin:left}
+@media (max-width:860px),(prefers-reduced-motion:reduce){
+  .hgal{height:auto!important}
+  .hgal-pin{position:static;height:auto;padding-block:clamp(56px,6.5vw,104px)}
+  .hgal-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;--h:clamp(280px,46vh,460px)}
+  .hg-fig{max-width:82vw}
+  .hgal-track::-webkit-scrollbar{display:none}
+  .hg-fig{scroll-snap-align:start}
+  .hgal-bar{display:none}
+}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,18vw,280px);gap:clamp(8px,1vw,14px)}
 .gallery button{padding:0;border:0;background:var(--graphite);overflow:hidden;cursor:zoom-in;position:relative}
 .gallery button img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),opacity .4s}
@@ -520,6 +547,10 @@ const LIVE = {};
 
 const PROJECTS = {
   skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
+    // Gallery chapters: provisional images until the client sends the project photography.
+    chapters:[['Cinema',[['skyfall','w'],[['sky1','detail'],'st'],['forma3','t'],['forma4','w']]],
+      ['Lounge Garage',[['seating','w'],[['sky2','lumen'],'st'],['about','t']]],
+      ['007 Garage',[['axis','w'],['room80','t'],[['sky4','forma2'],'st'],['sky3','w']]]],
     introTitle:'A room with a secret',intro:'In Carvoeiro, Skyfall brings together a private cinema and two garages shaped by the world of 007. In the cinema, a backlit geometric ceiling sets the scene. Leather reclining seats conceal illuminated cocktail compartments, while a third row rises from the floor when more guests arrive.',
     detailsTitle:'Details make the story',
     details:[['Ceiling & light','A backlit geometric ceiling gives the room its unmistakable 007 character.'],
@@ -527,6 +558,9 @@ const PROJECTS = {
       ['The bar','A mirrored counter and backlit wall turn the rear of the room into a destination of its own.']],
     contact:'Tell us about the space you have in mind. We can discuss the possibilities and invite you to experience one of our rooms in person.'},
   'wine-theatre':{name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine',type:'Cinema & tasting room',gallery:['wine','sky3','sky1','sky4'],
+    chapters:[['The cinema',[['wine','w'],[['lumen','forma4'],'st'],['seating','t']]],
+      ['The reveal',[['forma2','w'],['detail','t'],[['sky3','sky1'],'st']]],
+      ['The details',[['living','w'],[['forma3','axis'],'st'],['about','t']]]],
     introTitle:'Cinema with a secret',intro:'Behind the screen lies a private wine cellar. A movable wall transforms this intimate cinema into a space for tasting, revealing climate-controlled wine storage and a discreet counter. Backlit walnut latticework and cream reclining chairs give the room its character.',
     detailsTitle:'Designed to reveal',
     details:[['Backlit walnut','Backlit walnut latticework evokes a wine cellar, wrapping the cinema in a warm, intimate glow.'],
@@ -700,7 +734,7 @@ about(){
         <p class="body" style="margin:0">Image, sound, light and intelligent control are integrated into the space to make everyday living simpler, more comfortable and more engaging.</p>
       </div>
     </div></section>`
-  + `<section class="band tight on-mist"><div class="wrap">
+  + `<section class="band tight on-char"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our process</span><h2 class="display d2">How a project unfolds</h2></div></div>
       ${steps(STEPS)}
     </div></section>`
@@ -898,6 +932,44 @@ function roomView(k){
   + `<div class="wrap"><a class="next" href="#${nx}"><span class="eyebrow">Next room</span><b>${LIVE[nx].name}</b></a></div>`;
 }
 
+function hGallery(p){
+  const all=[]; let html='';
+  p.chapters.forEach(([name,imgs],c)=>{
+    const btn=src=>{const b=`<button type="button" class="hg-item" data-i="${all.length}" aria-label="Open image ${all.length+1}: ${name}"><img src="${I(src)}" alt="${p.name}, ${name}" decoding="async"></button>`; all.push(src); return b;};
+    imgs.forEach(([src,size])=>{ html+=`<figure class="hg-fig ${size}"><figcaption class="eyebrow">${String(c+1).padStart(2,'0')} · ${name}</figcaption>${size==='st'?`<div class="hg-stack">${src.map(btn).join('')}</div>`:btn(src)}</figure>`; });
+  });
+  return `<section class="hgal" id="gallery" data-gallery="${all.join(',')}"><div class="hgal-pin">
+      <div class="wrap"><div class="shead" style="margin:0"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div></div>
+      <div class="hgal-track">${html}</div>
+      <div class="wrap"><div class="hgal-bar"><i></i></div></div>
+    </div></section>`;
+}
+let hgUpdate=null;
+function setupHGal(){
+  hgUpdate=null;
+  const sec=app.querySelector('.hgal'); if(!sec) return;
+  const track=sec.querySelector('.hgal-track'), bar=sec.querySelector('.hgal-bar i');
+  const flat=matchMedia('(max-width:860px), (prefers-reduced-motion: reduce)');
+  let dist=0;
+  const size=()=>{
+    if(flat.matches){sec.style.height='';track.style.transform='';return;}
+    const last=track.lastElementChild, pad=parseFloat(getComputedStyle(track).paddingRight)||0;
+    dist=Math.max(0,last.offsetLeft+last.offsetWidth+pad-innerWidth);
+    sec.style.height=(innerHeight+dist)+'px'; update();
+  };
+  const update=()=>{
+    if(flat.matches||!sec.isConnected) return;
+    const r=sec.getBoundingClientRect(), p=Math.min(1,Math.max(0,-r.top/(dist||1)));
+    track.style.transform=`translate3d(${(-p*dist).toFixed(1)}px,0,0)`; bar.style.transform=`scaleX(${p.toFixed(4)})`;
+  };
+  hgUpdate=()=>{ if(sec.isConnected) update(); };
+  hgResize=()=>{ if(sec.isConnected) size(); };
+  size();
+}
+let hgResize=null;
+addEventListener('scroll',()=>hgUpdate&&hgUpdate(),{passive:true});
+addEventListener('resize',()=>hgResize&&hgResize());
+
 function projectView(k){
   const p = PROJECTS[k], keys = Object.keys(PROJECTS), nx = keys[(keys.indexOf(k)+1)%keys.length];
   return hero({img:p.img,title:p.name,lede:p.tag})
@@ -905,7 +977,7 @@ function projectView(k){
       <div class="stack"><span class="eyebrow">The project</span><h2 class="display d2">${p.introTitle}</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)"><p class="body" style="margin:0">${p.intro}</p></div>
     </div></section>`
-  + `<section class="band tight" id="gallery"><div class="wrap"><div class="shead"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div>${galleryBlock(p.gallery)}</div></section>`
+  + hGallery(p)
   + `<section class="band on-light"><div class="wrap"><div class="shead"><div><span class="eyebrow">Design details</span><h2 class="display d2">${p.detailsTitle}</h2></div></div>
       <div class="trio">${p.details.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>`
   + enquiry('A custom project','Begin your project',p.contact?{text:p.contact}:{})
@@ -955,6 +1027,7 @@ function bind(){
     btns.forEach(b=>b.addEventListener('click',()=>{const c=track.querySelector('.ncard'); const step=(c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||0))*(innerWidth>900?3:1); track.scrollBy({left:step*+b.dataset.dir});}));
     track.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   });
+  setupHGal();
   app.querySelectorAll('[data-gallery]').forEach(g=>{
     const list = g.dataset.gallery.split(',');
     g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openLb(list,+b.dataset.i)));
