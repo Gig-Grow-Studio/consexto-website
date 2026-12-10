@@ -254,6 +254,9 @@ button{font:inherit;color:inherit}
 .hg-fig.w{width:calc(var(--ih) * 1.5)}
 .hg-fig.t{width:calc(var(--ih) * .8)}
 .hg-fig.s{width:var(--ih)}
+.hg-fig.st{--g:clamp(14px,1.8vw,26px);width:calc((var(--ih) - var(--g)) / 2 * 1.5)}
+.hg-stack{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1fr;gap:var(--g)}
+.hg-stack .hg-item{height:100%}
 .hg-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .hg-item:hover img{transform:scale(1.04)}
 .hgal-pin > .wrap{width:100%}
@@ -545,9 +548,9 @@ const LIVE = {};
 const PROJECTS = {
   skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
     // Gallery chapters: provisional images until the client sends the project photography.
-    chapters:[['Cinema',[['skyfall','w'],['sky1','t'],['detail','s'],['forma3','w']]],
-      ['Lounge Garage',[['seating','w'],['about','t'],['sky2','s']]],
-      ['007 Garage',[['axis','w'],['room80','t'],['sky4','s'],['forma2','w']]]],
+    chapters:[['Cinema',[['skyfall','w'],[['sky1','detail'],'st'],['forma3','t'],['forma4','w']]],
+      ['Lounge Garage',[['seating','w'],[['sky2','lumen'],'st'],['about','t']]],
+      ['007 Garage',[['axis','w'],['room80','t'],[['sky4','forma2'],'st'],['sky3','w']]]],
     introTitle:'A room with a secret',intro:'In Carvoeiro, Skyfall brings together a private cinema and two garages shaped by the world of 007. In the cinema, a backlit geometric ceiling sets the scene. Leather reclining seats conceal illuminated cocktail compartments, while a third row rises from the floor when more guests arrive.',
     detailsTitle:'Details make the story',
     details:[['Ceiling & light','A backlit geometric ceiling gives the room its unmistakable 007 character.'],
@@ -555,9 +558,9 @@ const PROJECTS = {
       ['The bar','A mirrored counter and backlit wall turn the rear of the room into a destination of its own.']],
     contact:'Tell us about the space you have in mind. We can discuss the possibilities and invite you to experience one of our rooms in person.'},
   'wine-theatre':{name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine',type:'Cinema & tasting room',gallery:['wine','sky3','sky1','sky4'],
-    chapters:[['The cinema',[['wine','w'],['lumen','t'],['forma4','s']]],
-      ['The reveal',[['forma2','w'],['detail','t'],['sky3','s']]],
-      ['The details',[['seating','t'],['living','w'],['forma3','s']]]],
+    chapters:[['The cinema',[['wine','w'],[['lumen','forma4'],'st'],['seating','t']]],
+      ['The reveal',[['forma2','w'],['detail','t'],[['sky3','sky1'],'st']]],
+      ['The details',[['living','w'],[['forma3','axis'],'st'],['about','t']]]],
     introTitle:'Cinema with a secret',intro:'Behind the screen lies a private wine cellar. A movable wall transforms this intimate cinema into a space for tasting, revealing climate-controlled wine storage and a discreet counter. Backlit walnut latticework and cream reclining chairs give the room its character.',
     detailsTitle:'Designed to reveal',
     details:[['Backlit walnut','Backlit walnut latticework evokes a wine cellar, wrapping the cinema in a warm, intimate glow.'],
@@ -932,7 +935,8 @@ function roomView(k){
 function hGallery(p){
   const all=[]; let html='';
   p.chapters.forEach(([name,imgs],c)=>{
-    imgs.forEach(([src,size])=>{ html+=`<figure class="hg-fig ${size}"><figcaption class="eyebrow">${String(c+1).padStart(2,'0')} · ${name}</figcaption><button type="button" class="hg-item" data-i="${all.length}" aria-label="Open image ${all.length+1}: ${name}"><img src="${I(src)}" alt="${p.name}, ${name}" decoding="async"></button></figure>`; all.push(src); });
+    const btn=src=>{const b=`<button type="button" class="hg-item" data-i="${all.length}" aria-label="Open image ${all.length+1}: ${name}"><img src="${I(src)}" alt="${p.name}, ${name}" decoding="async"></button>`; all.push(src); return b;};
+    imgs.forEach(([src,size])=>{ html+=`<figure class="hg-fig ${size}"><figcaption class="eyebrow">${String(c+1).padStart(2,'0')} · ${name}</figcaption>${size==='st'?`<div class="hg-stack">${src.map(btn).join('')}</div>`:btn(src)}</figure>`; });
   });
   return `<section class="hgal" id="gallery" data-gallery="${all.join(',')}"><div class="hgal-pin">
       <div class="wrap"><div class="shead" style="margin:0"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div></div>
