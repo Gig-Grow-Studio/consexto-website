@@ -246,24 +246,26 @@ button{font:inherit;color:inherit}
 /* gallery */
 .hgal{position:relative;background:var(--ink)}
 .hgal-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,3.2vw,44px);padding-top:68px}
-.hgal-track{--pad:max(var(--gutter-l), calc((100vw - var(--measure)) / 2));display:flex;align-items:flex-start;gap:clamp(14px,1.8vw,26px);height:clamp(300px,56vh,620px);padding-inline:var(--pad);will-change:transform}
-.hg-item{flex:0 0 auto;height:100%;padding:0;border:0;background:var(--graphite);overflow:hidden;cursor:zoom-in}
-.hg-item.w{aspect-ratio:3/2}
-.hg-item.t{aspect-ratio:4/5;height:88%;align-self:flex-end}
-.hg-item.s{aspect-ratio:1/1;height:62%;align-self:center}
+.hgal-track{--pad:max(var(--gutter-l), calc((100vw - var(--measure)) / 2));--h:clamp(300px,58vh,640px);display:flex;align-items:flex-start;gap:clamp(14px,1.8vw,26px);height:var(--h);padding-inline:var(--pad);will-change:transform}
+.hg-fig{flex:0 0 auto;height:100%;margin:0;display:flex;flex-direction:column;gap:12px}
+.hg-fig figcaption{line-height:1;white-space:nowrap}
+.hg-item{flex:1;min-height:0;width:100%;padding:0;border:0;background:var(--graphite);overflow:hidden;cursor:zoom-in}
+.hg-fig{--ih:calc(var(--h) - 23px)}
+.hg-fig.w{width:calc(var(--ih) * 1.5)}
+.hg-fig.t{width:calc(var(--ih) * .8)}
+.hg-fig.s{width:var(--ih)}
 .hg-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .hg-item:hover img{transform:scale(1.04)}
-.hg-ch{flex:0 0 auto;width:clamp(150px,13vw,210px);height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding-left:18px;border-left:1px solid var(--line-d)}
-.hg-ch b{font-weight:300;font-size:clamp(17px,1.5vw,21px);letter-spacing:.03em;text-transform:uppercase;line-height:1.15}
 .hgal-pin > .wrap{width:100%}
 .hgal-bar{height:1px;background:rgba(252,252,252,.18)}
 .hgal-bar i{display:block;height:100%;background:var(--white);transform:scaleX(0);transform-origin:left}
 @media (max-width:860px),(prefers-reduced-motion:reduce){
   .hgal{height:auto!important}
   .hgal-pin{position:static;height:auto;padding-block:clamp(56px,6.5vw,104px)}
-  .hgal-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:52vh}
+  .hgal-track{transform:none!important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);scrollbar-width:none;--h:clamp(280px,46vh,460px)}
+  .hg-fig{max-width:82vw}
   .hgal-track::-webkit-scrollbar{display:none}
-  .hg-item,.hg-ch{scroll-snap-align:start}
+  .hg-fig{scroll-snap-align:start}
   .hgal-bar{display:none}
 }
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,18vw,280px);gap:clamp(8px,1vw,14px)}
@@ -930,8 +932,7 @@ function roomView(k){
 function hGallery(p){
   const all=[]; let html='';
   p.chapters.forEach(([name,imgs],c)=>{
-    html+=`<div class="hg-ch"><span class="eyebrow">${String(c+1).padStart(2,'0')}</span><b>${name}</b></div>`;
-    imgs.forEach(([src,size])=>{ html+=`<button type="button" class="hg-item ${size}" data-i="${all.length}" aria-label="Open image ${all.length+1}: ${name}"><img src="${I(src)}" alt="${p.name}, ${name}" decoding="async"></button>`; all.push(src); });
+    imgs.forEach(([src,size])=>{ html+=`<figure class="hg-fig ${size}"><figcaption class="eyebrow">${String(c+1).padStart(2,'0')} · ${name}</figcaption><button type="button" class="hg-item" data-i="${all.length}" aria-label="Open image ${all.length+1}: ${name}"><img src="${I(src)}" alt="${p.name}, ${name}" decoding="async"></button></figure>`; all.push(src); });
   });
   return `<section class="hgal" id="gallery" data-gallery="${all.join(',')}"><div class="hgal-pin">
       <div class="wrap"><div class="shead" style="margin:0"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div></div>
