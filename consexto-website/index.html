@@ -906,7 +906,7 @@ function projectView(k){
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)"><p class="body" style="margin:0">${p.intro}</p></div>
     </div></section>`
   + `<section class="band tight" id="gallery"><div class="wrap"><div class="shead"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div>${galleryBlock(p.gallery)}</div></section>`
-  + `<section class="band"><div class="wrap"><div class="shead"><div><span class="eyebrow">Design details</span><h2 class="display d2">${p.detailsTitle}</h2></div></div>
+  + `<section class="band on-light"><div class="wrap"><div class="shead"><div><span class="eyebrow">Design details</span><h2 class="display d2">${p.detailsTitle}</h2></div></div>
       <div class="trio">${p.details.map(x=>`<div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></div></section>`
   + enquiry('A custom project','Begin your project',p.contact?{text:p.contact}:{})
   + `<div class="wrap"><a class="next" href="#${nx}"><span class="eyebrow">Next project</span><b>${PROJECTS[nx].name}</b></a></div>`;
