@@ -272,6 +272,9 @@ button{font:inherit;color:inherit}
 .pcard img{width:100%;height:100%;object-fit:cover}
 .pcard b{font-weight:400;font-size:13px;letter-spacing:.11em;text-transform:uppercase}
 .pcard p{margin:0;font-size:13px;color:var(--mute-d)}
+
+.on-light .pcard .ph{background:var(--mist)}
+.on-light .pcard p{color:var(--mute-l)}
 @media (max-width:860px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* trio */
@@ -590,6 +593,8 @@ const PARTNERS = [
   ['Poltrona Frau','sky3','Timeless Italian craftsmanship, exceptional comfort and uncompromising quality.'],
   ['Kaleidescape','sky4','The reference standard for premium cinema playback, image and content quality.']
 ];
+// Home Automation partners: placeholder list until the client confirms the automation brands.
+const HA_PARTNERS = PARTNERS;
 const BRANDS = ['Bang & Olufsen','Steinway Lyngdorf','Barco Residential','Sony','Artcoustic','Sonus Faber','Lyngdorf Audio'];
 const NEWS = [
   ['Inside the room','How we calibrate a private cinema','From the first measurement to the final screening, a look at the work behind the sound.','sky1'],
@@ -645,10 +650,10 @@ function enquiry(subject,title,o={}){
     </form>
   </div></section>`;
 }
-function partnersBand(){
-  return `<section class="band on-char"><div class="wrap">
+function partnersBand(list=PARTNERS,tone='on-char'){
+  return `<section class="band ${tone}"><div class="wrap">
     <div class="shead"><div><span class="eyebrow">Partners in perfection</span><h2 class="display d2">World-leading brands</h2></div></div>
-    <div class="pgrid">${PARTNERS.map(p=>`<div class="pcard"><div class="ph"><img src="${I(p[1])}" alt="${p[0]}" loading="lazy"></div><b>${p[0]}</b><p>${p[2]}</p></div>`).join('')}</div>
+    <div class="pgrid">${list.map(p=>`<div class="pcard"><div class="ph"><img src="${I(p[1])}" alt="${p[0]}" loading="lazy"></div><b>${p[0]}</b><p>${p[2]}</p></div>`).join('')}</div>
   </div></section>`;
 }
 function galleryBlock(list){
@@ -775,6 +780,7 @@ services(){
       <div class="shead"><div><span class="eyebrow">Our solutions</span><h2 class="display d2">One home, working together</h2></div></div>
       ${cards(SMART,3)}
     </div></section>`
+  + partnersBand(HA_PARTNERS,'on-light')
   + enquiry('Home Automation','Intelligence, made simple',{eyebrow:'Visit our showroom',text:'Discover how a home responds to your routines, with lighting, climate and control in your hands.'});
 },
 
