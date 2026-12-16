@@ -543,7 +543,7 @@ const ROOMS = {
 const LIVE = {};
 
 const PROJECTS = {
-  skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
+  skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall/hero',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
     // Gallery chapters: provisional images until the client sends the project photography.
     // Final project content (client, 16 Dec): hero = the house; gallery chapters Cinema, Lounge Garage, 007 Garage.
     hero:'img/skyfall/hero.jpg',
@@ -856,7 +856,7 @@ services(){
 },
 
 projects(){
-  return hero({img:'skyfall',eyebrow:'Projects',title:'Spaces to Experience'})
+  return hero({img:'img/skyfall/hero.jpg',eyebrow:'Projects',title:'Spaces to Experience'})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
       <div class="stack"><span class="eyebrow">What we do</span><h2 class="display d2">Shaped by the space</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)">
