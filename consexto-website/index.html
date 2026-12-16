@@ -245,7 +245,7 @@ button{font:inherit;color:inherit}
 
 /* gallery */
 .cg-img{display:block;width:100%;height:100%;padding:0;border:0;background:var(--graphite);overflow:hidden;cursor:zoom-in}
-.cg-img img,.cg-img video,.cg-cover video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.cg-img img,.cg-img video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .cg-img:hover img{transform:scale(1.03)}
 .cg-open{margin:0;display:flex;flex-direction:column;gap:14px}
 .cg-open .cg-img{aspect-ratio:21/9}
@@ -257,11 +257,11 @@ button{font:inherit;color:inherit}
 .cg-name h3{margin:0}
 .cg-ch{position:relative}
 .cg-ch > .cg-cover .cg-name{position:absolute}
-.cg-grid{columns:3;column-gap:clamp(16px,2vw,28px);margin-top:clamp(16px,2vw,28px)}
+.cg-grid{columns:var(--cols,3);column-gap:clamp(16px,2vw,28px);margin-top:clamp(16px,2vw,28px)}
 .cg-grid figure{break-inside:avoid;margin:0 0 clamp(24px,2.6vw,36px);display:flex;flex-direction:column;gap:12px}
 .cg-grid .cg-img{aspect-ratio:var(--r)}
 .cg-grid figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}
-@media (max-width:860px){.cg-grid{columns:2}.cg-open .cg-img{aspect-ratio:16/10}}
+@media (max-width:860px){.cg-grid{columns:min(2,var(--cols,3))}.cg-open .cg-img{aspect-ratio:16/10}}
 @media (max-width:520px){.cg-grid{columns:1}.cg-cover{aspect-ratio:4/3}}
 .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(160px,18vw,280px);gap:clamp(8px,1vw,14px)}
 .gallery button{padding:0;border:0;background:var(--graphite);overflow:hidden;cursor:zoom-in;position:relative}
@@ -545,12 +545,18 @@ const LIVE = {};
 const PROJECTS = {
   skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
     // Gallery chapters: provisional images until the client sends the project photography.
-    // Gallery (Feedback #18): opening image, then chapters = wide cover + short grid of details.
-    // Images are provisional until the client sends the project photography. cover can be a .mp4 video.
-    opening:['room80','The house'],
-    chapters:[{name:'Cinema',cover:'skyfall',details:[['sky1','Ceiling'],['detail','Seats'],['forma3','Minibar'],['forma4','Third row'],['sky2','Bar']]},
-      {name:'Lounge Garage',cover:'seating',details:[['lumen','Lounge'],['about','Detail'],['forma2','Detail']]},
-      {name:'007 Garage',cover:'axis',details:[['sky4','Platforms'],['sky3','Staircase'],['living','Detail']]}],
+    // Final project content (client, 16 Dec): hero = the house; gallery chapters Cinema, Lounge Garage, 007 Garage.
+    hero:'img/skyfall/hero.jpg',
+    chapters:[{name:'Cinema',cover:'skyfall/cinema',details:[
+        ['skyfall/room','The room','19/20'],['skyfall/ceiling-1','Ceiling & light','911/1000'],['skyfall/seating-1','Seating','3/2'],
+        ['skyfall/ceiling-2','Ceiling & light','943/1000'],['skyfall/seating-v.mp4','Seating','9/16'],['skyfall/seating-2','Seating','125/118'],
+        ['skyfall/bar-1','Cocktail compartment','1/1'],['skyfall/seatbar.mp4','Cocktail compartment','16/9'],['skyfall/detail-lamp','Detail','1/1'],
+        ['skyfall/seating-3','Seating','3/2'],['skyfall/bar-2','Bar','3/2']]},
+      {name:'Lounge Garage',cover:'skyfall/lounge',details:[
+        ['skyfall/lounge-1','Lounge','3/4'],['skyfall/lounge-v.mp4','Lounge','9/16']]},
+      {name:'007 Garage',cover:'skyfall/garage.mp4',details:[
+        ['skyfall/garage-1','Platform','3/2'],['skyfall/garage-3','Garage','3/4'],['skyfall/garage-2','Garage','4/3'],
+        ['skyfall/garage-v.mp4','Entrance','9/16'],['skyfall/staircase','Staircase','18/25'],['skyfall/db5.mp4','Detail','16/9']]}],
     // Home page tab text (Feedback #7)
     tab:{intro:'In Carvoeiro, Skyfall brings together a private cinema and two garages shaped by the world of 007. A backlit geometric ceiling sets the scene, while leather reclining seats with illuminated cocktail compartments bring the theme into every detail.',
       detail:['THE HIDDEN THIRD ROW','When more guests arrive, a third row rises from the floor, adding seats without changing the room’s everyday layout.']},
@@ -946,25 +952,38 @@ function roomView(k){
 
 function chapterGallery(p){
   const all=[], ratios=['4/3','4/5','1/1','3/2','4/5','5/4'];
-  const media=(src,alt)=>/\.mp4$/.test(src)
-    ? `<video src="${src}" autoplay muted loop playsinline aria-label="${alt}"></video>`
+  const isVid=src=>/\.mp4$/.test(src);
+  const media=(src,alt)=>isVid(src)
+    ? `<video class="cg-vid" muted loop playsinline preload="none" poster="img/${src.replace(/\.mp4$/,'-poster.jpg')}" data-src="img/${src}" aria-label="${alt}"></video>`
     : `<img src="${I(src)}" alt="${alt}" loading="lazy">`;
   const btn=(src,alt,inner)=>{const b=`<button type="button" class="cg-img" data-i="${all.length}" aria-label="Open image: ${alt}">${inner}</button>`; all.push(src); return b;};
-  const open = p.opening ? `<figure class="cg-open">${btn(p.opening[0],p.opening[1],media(p.opening[0],`${p.name}, ${p.opening[1]}`))}<figcaption class="eyebrow">${p.opening[1]}</figcaption></figure>` : '';
+  const item=(src,alt)=>isVid(src)?`<div class="cg-img">${media(src,alt)}</div>`:btn(src,alt,media(src,alt));
+  const open = p.opening ? `<figure class="cg-open">${item(p.opening[0],`${p.name}, ${p.opening[1]}`)}<figcaption class="eyebrow">${p.opening[1]}</figcaption></figure>` : '';
   const chapters = p.chapters.map((c,ci)=>{
-    const cover = /\.mp4$/.test(c.cover) ? `<div class="cg-cover">${media(c.cover,c.name)}` : `<div class="cg-cover">${btn(c.cover,c.name,media(c.cover,`${p.name}, ${c.name}`))}`;
+    const cover = `<div class="cg-cover">${item(c.cover,`${p.name}, ${c.name}`)}`;
     return `<div class="cg-ch">${cover}<div class="cg-name"><span class="eyebrow">${String(ci+1).padStart(2,'0')}</span><h3 class="display d2">${c.name}</h3></div></div>
-      <div class="cg-grid">${c.details.map(([src,label],i)=>`<figure style="--r:${ratios[i%ratios.length]}">${btn(src,label,media(src,`${p.name}, ${label}`))}<figcaption><span>${label}</span><span class="eyebrow">${c.name}</span></figcaption></figure>`).join('')}</div></div>`;
+      <div class="cg-grid" style="--cols:${Math.min(3,c.details.length)}">${c.details.map(([src,label,r],i)=>`<figure style="--r:${r||ratios[i%ratios.length]}">${item(src,`${p.name}, ${label}`)}<figcaption><span>${label}</span><span class="eyebrow">${c.name}</span></figcaption></figure>`).join('')}</div></div>`;
   }).join('');
   return `<section class="band" id="gallery" data-gallery="${all.join(',')}"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div>
       ${open}${chapters}
     </div></section>`;
 }
+// Gallery videos load and play only while on screen.
+let cgObs=null;
+function setupCgVideos(){
+  if(cgObs) cgObs.disconnect();
+  const vids=app.querySelectorAll('.cg-vid'); if(!vids.length) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){ vids.forEach(v=>{v.controls=true;v.src=v.dataset.src;}); return; }
+  cgObs=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){ if(!v.src) v.src=v.dataset.src; v.play().catch(()=>{}); } else v.pause();
+  }),{threshold:.25});
+  vids.forEach(v=>cgObs.observe(v));
+}
 
 function projectView(k){
   const p = PROJECTS[k], keys = Object.keys(PROJECTS), nx = keys[(keys.indexOf(k)+1)%keys.length];
-  return hero({img:p.img,title:p.name,lede:p.tag})
+  return hero({img:p.hero||p.img,title:p.name,lede:p.tag})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
       <div class="stack"><span class="eyebrow">The project</span><h2 class="display d2">${p.introTitle}</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)"><p class="body" style="margin:0">${p.intro}</p></div>
@@ -1019,6 +1038,7 @@ function bind(){
     btns.forEach(b=>b.addEventListener('click',()=>{const c=track.querySelector('.ncard'); const step=(c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||0))*(innerWidth>900?3:1); track.scrollBy({left:step*+b.dataset.dir});}));
     track.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   });
+  setupCgVideos();
   app.querySelectorAll('[data-gallery]').forEach(g=>{
     const list = g.dataset.gallery.split(',');
     g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>openLb(list,+b.dataset.i)));
