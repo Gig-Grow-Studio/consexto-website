@@ -842,8 +842,10 @@ services(){
       ${steps(STEPS)}
     </div></section>`
   + `<section class="band on-char" id="collection"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Our projects</span><h2 class="display d2">Private cinemas by Consexto</h2></div><a class="link" href="#projects">All projects ${arrow}</a></div>
-      <div class="rooms two">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
+      <div class="shead"><div><span class="eyebrow">Home Cinema</span><h2 class="display d2">The Art of Home Cinema</h2></div></div>
+      <div class="rooms">${[['Design','forma3','A space shaped around how you like to watch, down to the materials, proportions and lighting.'],
+        ['Technology','sky1','The right equipment for the room, carefully installed and tuned to perform at its best.'],
+        ['Seating','axis','A clear view from every position, with the comfort to settle in and stay a while.']].map((c,i)=>`<div class="rcard"><img src="${I(c[1])}" alt="${c[0]}" loading="lazy"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="meta"><h3>${c[0]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">The philosophy</span><h2 class="display d2">What every room shares</h2></div></div>
