@@ -331,6 +331,8 @@ button{font:inherit;color:inherit}
 /* showrooms */
 .shows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
 .shows > div{display:flex;flex-direction:column;gap:12px;padding:28px 0 0;border-top:1px solid var(--line-l)}
+.sph{aspect-ratio:4/3;overflow:hidden;background:var(--mist);margin-bottom:8px}
+.sph img{width:100%;height:100%;object-fit:cover}
 .shows h3{margin:0;font-weight:400;font-size:16px;letter-spacing:.08em;text-transform:uppercase}
 .shows p{margin:0;font-size:14px;color:var(--mute-l)}
 @media (max-width:860px){.shows{grid-template-columns:1fr}}
@@ -756,9 +758,9 @@ about(){
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our showrooms</span><h2 class="display d2">Experience it in person</h2></div></div>
       <div class="shows">
-        <div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
-        <div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
-        <div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Porto Lab showroom"> --></div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Lisboa showroom"> --></div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Algarve showroom"> --></div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
       </div>
     </div></section>`;
 },
