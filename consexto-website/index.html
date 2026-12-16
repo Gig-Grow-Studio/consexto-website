@@ -554,6 +554,9 @@ const PROJECTS = {
     chapters:[['Cinema',[['skyfall','w'],[['sky1','detail'],'st'],['forma3','t'],['forma4','w']]],
       ['Lounge Garage',[['seating','w'],[['sky2','lumen'],'st'],['about','t']]],
       ['007 Garage',[['axis','w'],['room80','t'],[['sky4','forma2'],'st'],['sky3','w']]]],
+    // Home page tab text (Feedback #7)
+    tab:{intro:'In Carvoeiro, Skyfall brings together a private cinema and two garages shaped by the world of 007. A backlit geometric ceiling sets the scene, while leather reclining seats with illuminated cocktail compartments bring the theme into every detail.',
+      detail:['THE HIDDEN THIRD ROW','When more guests arrive, a third row rises from the floor, adding seats without changing the room’s everyday layout.']},
     introTitle:'A room with a secret',intro:'In Carvoeiro, Skyfall brings together a private cinema and two garages shaped by the world of 007. In the cinema, a backlit geometric ceiling sets the scene. Leather reclining seats conceal illuminated cocktail compartments, while a third row rises from the floor when more guests arrive.',
     detailsTitle:'Details make the story',
     details:[['Ceiling & light','A backlit geometric ceiling gives the room its unmistakable 007 character.'],
@@ -906,10 +909,10 @@ function startHero(){
 }
 
 function projectPanel(k){
-  const p = PROJECTS[k];
+  const p = PROJECTS[k], t = p.tab||{};
   return `<div class="fpanel"><div class="ph"><img src="${I(p.img)}" alt="${p.name}, ${p.type.toLowerCase()}" loading="lazy"></div>
     <div class="txt"><h3 class="display d3">${p.name}</h3><p style="margin:0;color:var(--mute-d)">${p.tag}</p>
-    <dl><div><dt>${p.type}</dt><dd><b>${p.introTitle}</b>${p.intro}</dd></div><div><dt>Signature detail</dt><dd><b>${p.details[0][0]}</b>${p.details[0][1]}</dd></div></dl>
+    <dl><div><dt>${p.type}</dt><dd><b>${t.title||p.introTitle}</b>${t.intro||p.intro}</dd></div><div><dt>Signature detail</dt><dd><b>${(t.detail||p.details[0])[0]}</b>${(t.detail||p.details[0])[1]}</dd></div></dl>
     <div style="display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center"><a class="btn" href="#${k}">Discover ${p.name}</a><a class="link" href="#projects">All projects ${arrow}</a></div></div></div>`;
 }
 
