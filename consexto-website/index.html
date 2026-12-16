@@ -228,7 +228,7 @@ button{font:inherit;color:inherit}
 .news{--gap:clamp(20px,2.4vw,32px);display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain}
 .news::-webkit-scrollbar{display:none}
 .news:focus-visible{outline:1px solid var(--ink);outline-offset:6px}
-.news .ncard{flex:0 0 calc((100% - 2*var(--gap))/3);scroll-snap-align:start}
+.news .ncard{flex:0 0 calc((100% - 3*var(--gap))/4);scroll-snap-align:start}
 @media (max-width:900px){.news .ncard{flex-basis:78%}}
 .shead .sl-nav{display:flex;flex-direction:row;gap:10px;flex-shrink:0;align-self:flex-end}
 .sl-btn{width:48px;height:40px;display:grid;place-items:center;background:none;border:1px solid var(--line-l);color:var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s,opacity .3s}
@@ -543,7 +543,7 @@ const ROOMS = {
 const LIVE = {};
 
 const PROJECTS = {
-  skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
+  skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall/hero',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
     // Gallery chapters: provisional images until the client sends the project photography.
     // Final project content (client, 16 Dec): hero = the house; gallery chapters Cinema, Lounge Garage, 007 Garage.
     hero:'img/skyfall/hero.jpg',
@@ -856,7 +856,7 @@ services(){
 },
 
 projects(){
-  return hero({img:'skyfall',eyebrow:'Projects',title:'Spaces to Experience'})
+  return hero({img:'img/skyfall/hero.jpg',eyebrow:'Projects',title:'Spaces to Experience'})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
       <div class="stack"><span class="eyebrow">What we do</span><h2 class="display d2">Shaped by the space</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)">
@@ -887,7 +887,7 @@ contact(){
 function heroItems(){
   const HI={'home-cinema':'hforma','image-and-sound':'hlumen','home-automation':'hseating'};
   return Object.entries(SERVICES).map(([k,v])=>({num:v.num,name:v.name,img:HI[k],href:'#'+k,label:'Discover '+v.name}))
-    .concat([{num:'04',name:'Projects',img:'hskyfall',href:'#projects',label:'See our projects',bespoke:true}]);
+    .concat([{num:'04',name:'Projects',img:'skyfall/hero',href:'#projects',label:'See our projects',bespoke:true}]);
 }
 function heroHome(){
   const items=heroItems();
@@ -1035,7 +1035,7 @@ function bind(){
   app.querySelectorAll('.news').forEach(track=>{
     const btns=track.parentElement.querySelectorAll('.sl-btn');
     const upd=()=>{const max=track.scrollWidth-track.clientWidth-2; btns[0].disabled=track.scrollLeft<=2; btns[1].disabled=track.scrollLeft>=max;};
-    btns.forEach(b=>b.addEventListener('click',()=>{const c=track.querySelector('.ncard'); const step=(c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||0))*(innerWidth>900?3:1); track.scrollBy({left:step*+b.dataset.dir});}));
+    btns.forEach(b=>b.addEventListener('click',()=>{const c=track.querySelector('.ncard'); const step=(c.offsetWidth+parseFloat(getComputedStyle(track).columnGap||0))*(innerWidth>900?4:1); track.scrollBy({left:step*+b.dataset.dir});}));
     track.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); upd();
   });
   setupCgVideos();
