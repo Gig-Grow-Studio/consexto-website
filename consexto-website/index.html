@@ -823,6 +823,10 @@ services(){
       <div class="txt"><span class="eyebrow">The vision</span><h2 class="display d2">The pursuit of the perfect room</h2>
         <p class="body" style="margin:0">Geometry sets the rhythm of a room. Proportion, texture and light give it character. Together, we create a private cinema with a distinct sense of place and a clear purpose: to draw you into the film.</p></div>
     </div></section>`
+  + `<section class="band on-light"><div class="wrap">
+      <div class="shead"><div><span class="eyebrow">The process</span><h2 class="display d2">From first idea to first screening</h2></div></div>
+      ${steps(STEPS)}
+    </div></section>`
   + `<section class="band on-char" id="collection"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our projects</span><h2 class="display d2">Private cinemas by Consexto</h2></div><a class="link" href="#projects">All projects ${arrow}</a></div>
       <div class="rooms two">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
