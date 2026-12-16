@@ -711,10 +711,6 @@ home(){
       <div class="shead"><div><span class="eyebrow">Services</span><h2 class="display d2">Integrated, by design</h2></div><a class="link" href="#services">All services ${arrow}</a></div>
       <div class="rooms">${Object.entries(SERVICES).map(([k,v])=>`<a class="rcard" href="#${k}"><img src="${I(v.img)}" alt="${v.name}" loading="lazy"><span class="num">${v.num}</span><div class="meta"><h3>${v.name}</h3><p>${v.tag}</p><span class="link" style="min-height:32px">Discover ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
-  + `<section class="band on-light"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">The process</span><h2 class="display d2">From first idea to first screening</h2></div></div>
-      ${steps(STEPS)}
-    </div></section>`
   + `<section class="chapter"><img src="${I('wine')}" alt="" loading="lazy">
       <div class="wrap"><div class="chapter-in">
         <span class="eyebrow">Consexto Projects</span>
