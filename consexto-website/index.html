@@ -561,9 +561,11 @@ const PROJECTS = {
       ['The bar','A mirrored counter and backlit wall turn the rear of the room into a destination of its own.']],
     contact:'Tell us about the space you have in mind. We can discuss the possibilities and invite you to experience one of our rooms in person.'},
   'wine-theatre':{name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine',type:'Cinema & tasting room',gallery:['wine','sky3','sky1','sky4'],
-    chapters:[{name:'The cinema',cover:'wine',details:[['lumen','The cinema'],['forma4','The cinema'],['seating','The cinema']]},
-      {name:'The reveal',cover:'forma2',details:[['detail','The reveal'],['sky3','The reveal'],['sky1','The reveal']]},
-      {name:'The details',cover:'living',details:[['forma3','The details'],['axis','The details'],['about','The details']]}],
+    // Gallery (Feedback #20): same structure as Skyfall. Images are provisional.
+    opening:['room80','The house'],
+    chapters:[{name:'The cinema',cover:'wine',details:[['lumen','Screen wall closed'],['seating','Seats'],['forma4','Lighting']]},
+      {name:'The reveal',cover:'forma2',details:[['detail','Wall opening'],['sky3','Wine storage'],['sky1','Tasting counter']]},
+      {name:'The details',cover:'living',details:[['forma3','Walnut latticework'],['axis','Armchairs'],['about','Finishes']]}],
     // Home page tab text (Feedback #8)
     tab:{title:'BEYOND THE SCREEN',intro:'Wine Theatre brings cinema and wine together in an intimate space. Cream reclining chairs face the screen, while backlit walnut latticework gives the room its warmth and character.',
       detail:['THE WINE CELLAR','The wall behind the screen opens to reveal a private wine cellar, with climate-controlled storage and a discreet counter for tasting.']},
