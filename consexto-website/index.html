@@ -317,7 +317,7 @@ button{font:inherit;color:inherit}
 .field textarea{resize:vertical;min-height:96px}
 .formnote{grid-column:1/-1;margin:0;font-size:14px;color:var(--mute-d)}
 .sent{grid-column:1/-1;border:1px solid var(--line-d);padding:20px 22px;font-size:14px;color:#dcdcde}
-@media (max-width:860px){.enq{grid-template-columns:1fr}}
+@media (max-width:860px){.enq{grid-template-columns:1fr}.enq-contact > :last-child{order:-1}}
 @media (max-width:520px){.enq form{grid-template-columns:1fr}}
 
 /* showrooms */
@@ -678,13 +678,13 @@ function steps(list,light){
 }
 function enquiry(subject,title,o={}){
   const opts = ['Home Cinema','Image & Sound','Home Automation','A custom project','Not sure yet'].map(o=>`<option${o===subject?' selected':''}>${o}</option>`).join('');
-  return `<section class="band" id="enquire"><div class="wrap enq">
+  return `<section class="band" id="enquire"${o.top?' style="padding-top:calc(68px + clamp(56px,6.5vw,104px))"':''}><div class="wrap enq${o.formHead?' enq-contact':''}">
     <div class="stack"><span class="eyebrow">${o.eyebrow||'Your space. Our signature.'}</span>
       <h2 class="display d2">${title}</h2>
       <p class="body" style="margin:0">${o.text||'Every space is unique. Tell us about yours and we will prepare a first proposal and invite you to experience a room in one of our showrooms.'}</p>
       <p style="margin:0;font-size:14px;color:var(--mute-d)">Prefer to talk? <a href="tel:${PHONE.replace(/\s/g,'')}" style="color:var(--white)">${PHONE}</a></p>
     </div>
-    <form class="enqform" novalidate>
+    ${o.formHead?`<div class="stack" style="gap:clamp(28px,3.4vw,48px)">${o.formHead}`:''}<form class="enqform" novalidate>
       <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
       <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -692,7 +692,7 @@ function enquiry(subject,title,o={}){
       <div class="field full"><label for="f-msg">About your space</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
       <div class="field full" style="flex-direction:row;flex-wrap:wrap;align-items:center;gap:20px"><button class="btn solid" type="submit">Start your project</button></div>
       <div class="sent" hidden></div>
-    </form>
+    </form>${o.formHead?'</div>':''}
   </div></section>`;
 }
 function partnersBand(list=PARTNERS,tone='on-char'){
@@ -873,8 +873,7 @@ projects(){
 },
 
 contact(){
-  return `<section class="band" style="padding-bottom:0;padding-top:calc(68px + clamp(56px,6.5vw,104px))"><div class="wrap stack" style="gap:24px"><span class="eyebrow">Contact</span><h1 class="display d1">Talk with us</h1></div></section>`
-  + enquiry('Not sure yet','Start your project')
+  return enquiry('Not sure yet','Start your project',{top:true,formHead:'<div class="stack" style="gap:24px"><span class="eyebrow">Contact</span><h1 class="display d1">Talk with us</h1></div>'})
   + `<section class="band on-light"><div class="wrap"><div class="shows">
       <div><h3>Porto Lab</h3><p>Av. da Boavista 3769 L29/30</p><p>4100-139 Porto, Portugal</p><p style="user-select:all">${PHONE}</p></div>
       <div><h3>Lisboa</h3><p>Private cinema showroom. Visits by appointment.</p></div>
