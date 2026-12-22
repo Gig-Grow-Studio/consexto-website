@@ -673,6 +673,17 @@ function showrooms(){
       </div>
     </div></section>`;
 }
+// Showrooms with a photo slot: About and Contact pages.
+function aboutShowrooms(){
+  return `<section class="band on-light"><div class="wrap">
+      <div class="shead"><div><span class="eyebrow">Our showrooms</span><h2 class="display d2">Experience it in person</h2></div></div>
+      <div class="shows">
+        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Porto Lab showroom"> --></div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Lisboa showroom"> --></div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Algarve showroom"> --></div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
+      </div>
+    </div></section>`;
+}
 function steps(list,light){
   return `<ol class="steps" style="--n:${list.length}">${list.map((s,i)=>`<li><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol>`;
 }
@@ -754,14 +765,7 @@ about(){
       <div class="shead"><div><span class="eyebrow">Our team</span><h2 class="display d2">Different people. One vision.</h2></div></div>
       <div class="team">${TEAM.map(m=>`<figure class="member"><div class="mph">${m.photo?`<img src="${m.photo}" alt="${m.name}" loading="lazy">`:`<svg viewBox="0 0 80 100" aria-hidden="true"><circle cx="40" cy="36" r="15"/><path d="M12 100c0-18 12.5-30 28-30s28 12 28 30"/></svg>`}</div><figcaption><b>${m.name}</b><span>${m.role}</span></figcaption></figure>`).join('')}</div>
     </div></section>`
-  + `<section class="band on-light"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Our showrooms</span><h2 class="display d2">Experience it in person</h2></div></div>
-      <div class="shows">
-        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Porto Lab showroom"> --></div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
-        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Lisboa showroom"> --></div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
-        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Algarve showroom"> --></div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#contact">Book a visit ${arrow}</a></div>
-      </div>
-    </div></section>`;
+  + aboutShowrooms();
 },
 
 services(){
@@ -874,11 +878,7 @@ projects(){
 
 contact(){
   return enquiry('Not sure yet','Start your project',{top:true})
-  + `<section class="band on-light"><div class="wrap"><div class="shows">
-      <div><h3>Porto Lab</h3><p>Av. da Boavista 3769 L29/30</p><p>4100-139 Porto, Portugal</p><p style="user-select:all">${PHONE}</p></div>
-      <div><h3>Lisboa</h3><p>Private cinema showroom. Visits by appointment.</p></div>
-      <div><h3>Algarve</h3><p>Private demonstrations. Visits by appointment.</p></div>
-    </div></div></section>`;
+  + aboutShowrooms();
 }
 };
 
