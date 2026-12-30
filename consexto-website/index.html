@@ -106,6 +106,10 @@ button{font:inherit;color:inherit}
 .mitem:hover img{transform:scale(1.05)}
 .mitem b{font-weight:400;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
 .mitem span{font-size:13px;color:var(--mute-d)}
+#mega-projects{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+#mega-projects .mitem{gap:10px}
+#mega-projects .mitem span{display:none}
+@media (max-width:1000px){#mega-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media (max-width:1000px){
   .nav,.hdr-cta{display:none}
@@ -486,7 +490,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="ftr-cols">
       <div><h4>Services</h4><ul><li><a href="#home-cinema">Home Cinema</a></li><li><a href="#image-and-sound">Image &amp; Sound</a></li><li><a href="#home-automation">Home Automation</a></li></ul></div>
-      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li><li><a href="#casa-na-areia">Casa na Areia</a></li><li><a href="#cine-deco">Ciné Deco</a></li><li><a href="#mozelos">Mozelos</a></li></ul></div>
+      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li><li><a href="#casa-na-areia">Casa na Areia</a></li><li><a href="#cine-deco">Ciné Deco</a></li><li><a href="#mozelos">Mozelos</a></li><li><a href="#nam">NAM</a></li><li><a href="#on-hair">On Hair</a></li></ul></div>
       <div><h4>Studio</h4><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Showrooms</h4><ul><li>Porto</li><li>Lisboa</li><li>Algarve</li></ul></div>
       <div><h4>Porto Lab</h4><ul><li>Av. da Boavista 3769 L29/30</li><li>4100-139 Porto, Portugal</li><li style="user-select:all">+351 222 022 106</li></ul></div>
@@ -623,7 +627,26 @@ const PROJECTS = {
     detailsTitle:'Designed to disappear',
     details:[['Starlit ceiling','A fibre-optic sky stretches across the ceiling above the screen.'],
       ['Lines of light','Indirect light traces the ceiling and floor, guiding the eye to the image.'],
-      ['Lounge seating','A deep modular sofa replaces rows of seats, for a more relaxed way of watching.']]}
+      ['Lounge seating','A deep modular sofa replaces rows of seats, for a more relaxed way of watching.']]},
+  'nam':{name:'NAM',tag:'Calm architecture, inside and out.',img:'nam/cover',type:'Private cinema',
+    chapters:[{name:'The cinema',cover:'nam/cinema-cover',details:[
+        ['nam/cinema-01','The cinema','3/2'],['nam/cinema-03','Screen','2/3'],['nam/lighting.mp4','Lighting','9/16'],
+        ['nam/cinema-02','Seating','3/2'],['nam/cinema-04','Seating','2/3'],['nam/cinema-05','Steps','2/3']]},
+      {name:'The house',cover:'nam/house-cover',details:[
+        ['nam/house-01','Pool','3/2'],['nam/house-02','Terrace','3/2'],['nam/house-03','Facade','3/2']]}],
+    introTitle:'Quiet by design',intro:'NAM is a house of white curves and still water. Inside, the cinema follows the same calm: soft grey walls, lines of hidden light and a deep lounge sofa facing the screen.',
+    detailsTitle:'Designed in light',
+    details:[['Hidden light','Slim lines of light are set into the walls and steps, and dim gently when the film begins.'],
+      ['Lounge seating','A deep modular sofa, tiered for every view of the screen.'],
+      ['Acoustic walls','Fabric wall panels absorb sound and keep the room quiet.']]},
+  'on-hair':{name:'On Hair',tag:'Sculpted light, soft lines.',img:'on-hair/cover',type:'Private cinema',
+    chapters:[{name:'The cinema',cover:'on-hair/cinema-cover',details:[
+        ['on-hair/cinema-01','Seating','2/3'],['on-hair/cinema-02','Entrance','3908/5877'],['on-hair/cinema-03','Walls','2/3'],['on-hair/cinema-04','Seating','3/4']]}],
+    introTitle:'Light, folded',intro:'In On Hair, angled wall panels catch and fold the light, turning the walls into a sculpture. Deep sofas in soft fabric face the screen, and an On Air sign marks the way in.',
+    detailsTitle:'Designed in angles',
+    details:[['Angled panels','Faceted acoustic panels shape the walls and hide the lighting behind them.'],
+      ['Soft seating','Wide, low sofas in textured fabric, made for long evenings.'],
+      ['On Air','A lit sign at the door shows when the film is playing.']]}
 };
 
 const SERVICES = {
