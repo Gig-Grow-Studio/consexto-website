@@ -106,7 +106,7 @@ button{font:inherit;color:inherit}
 .mitem:hover img{transform:scale(1.05)}
 .mitem b{font-weight:400;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
 .mitem span{font-size:13px;color:var(--mute-d)}
-#mega-projects{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 16px}
+#mega-projects{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}
 #mega-projects .mitem{gap:10px}
 #mega-projects .mitem span{display:none}
 @media (max-width:1000px){#mega-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -490,7 +490,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="ftr-cols">
       <div><h4>Services</h4><ul><li><a href="#home-cinema">Home Cinema</a></li><li><a href="#image-and-sound">Image &amp; Sound</a></li><li><a href="#home-automation">Home Automation</a></li></ul></div>
-      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li><li><a href="#casa-na-areia">Casa na Areia</a></li><li><a href="#cine-deco">Ciné Deco</a></li><li><a href="#mozelos">Mozelos</a></li><li><a href="#nam">NAM</a></li><li><a href="#on-hair">On Hair</a></li></ul></div>
+      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li><li><a href="#casa-na-areia">Casa na Areia</a></li><li><a href="#cine-deco">Ciné Deco</a></li><li><a href="#mozelos">Mozelos</a></li><li><a href="#nam">NAM</a></li><li><a href="#on-hair">On Hair</a></li><li><a href="#one-green-way">One Green Way</a></li><li><a href="#pestana">Pestana</a></li></ul></div>
       <div><h4>Studio</h4><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Showrooms</h4><ul><li>Porto</li><li>Lisboa</li><li>Algarve</li></ul></div>
       <div><h4>Porto Lab</h4><ul><li>Av. da Boavista 3769 L29/30</li><li>4100-139 Porto, Portugal</li><li style="user-select:all">+351 222 022 106</li></ul></div>
@@ -646,7 +646,27 @@ const PROJECTS = {
     detailsTitle:'Designed in angles',
     details:[['Angled panels','Faceted acoustic panels shape the walls and hide the lighting behind them.'],
       ['Soft seating','Wide, low sofas in textured fabric, made for long evenings.'],
-      ['On Air','A lit sign at the door shows when the film is playing.']]}
+      ['On Air','A lit sign at the door shows when the film is playing.']]},
+  'one-green-way':{name:'One Green Way',tag:'Stone, light and a room to unwind.',img:'one-green-way/cover',type:'Private cinema',
+    chapters:[{name:'The cinema',cover:'one-green-way/cinema-cover',details:[
+        ['one-green-way/cinema-01','Screen','3/2'],['one-green-way/cinema-02','Lounge','2/3'],['one-green-way/lighting.mp4','Lighting','9/16'],
+        ['one-green-way/cinema-03','Seating','3/2'],['one-green-way/cinema-04','Seating','2/3'],['one-green-way/cinema-05','Detail','3/4']]},
+      {name:'The house',cover:'one-green-way/house-cover',details:[
+        ['one-green-way/house-01','Entrance','3/2'],['one-green-way/house-02','Garden','1758/2000']]}],
+    introTitle:'A living room for film',intro:'At One Green Way, the cinema feels like a second living room. Deep fabric sofas, a marble side table and soft lines of light set into pale wall panels create a calm, welcoming space around the screen.',
+    detailsTitle:'Designed to unwind',
+    details:[['Lines of light','Vertical light lines set into the wall panels dim gently as the film begins.'],
+      ['Lounge seating','Deep fabric sofas and ottomans, arranged like a living room.'],
+      ['Natural materials','Marble, textured plaster and soft fabrics bring warmth to the room.']]},
+  'pestana':{name:'Pestana',tag:'Warm tones, made for gathering.',img:'pestana/cover',type:'Private cinema',
+    chapters:[{name:'The cinema',cover:'pestana/cinema-cover',details:[
+        ['pestana/cinema-01','Seating','3/2'],['pestana/cinema-02','Steps','2/3'],['pestana/cinema-03','Seating','2/3'],
+        ['pestana/cinema-04','Screen','2/3'],['pestana/cinema-05','Shelving','2/3']]}],
+    introTitle:'A room for everyone',intro:'Pestana brings family and friends together around the screen. A deep terracotta sofa sits in front, with reclining armchairs on a raised tier behind it. Walnut panelling and fabric walls keep the room warm and quiet.',
+    detailsTitle:'Designed for gathering',
+    details:[['Two tiers','A lounge sofa at the front and reclining armchairs on a raised tier behind.'],
+      ['Walnut & fabric','Walnut panelling and fabric walls bring warmth and soften the sound.'],
+      ['Built-in shelving','A lit walnut niche holds books and films within reach.']]}
 };
 
 const SERVICES = {
