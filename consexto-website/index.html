@@ -106,10 +106,6 @@ button{font:inherit;color:inherit}
 .mitem:hover img{transform:scale(1.05)}
 .mitem b{font-weight:400;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
 .mitem span{font-size:13px;color:var(--mute-d)}
-#mega-projects{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px 16px}
-#mega-projects .mitem{gap:10px}
-#mega-projects .mitem span{display:none}
-@media (max-width:1000px){#mega-projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media (max-width:1000px){
   .nav,.hdr-cta{display:none}
@@ -547,7 +543,7 @@ const ROOMS = {
 const LIVE = {};
 
 const PROJECTS = {
-  skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall/hero',type:'Private cinema',
+  skyfall:{featured:true,name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall/hero',type:'Private cinema',
     // Gallery chapters: provisional images until the client sends the project photography.
     // Final project content (client, 16 Dec): hero = the house; gallery chapters Cinema, Lounge Garage, 007 Garage.
     hero:'img/skyfall/hero.jpg',
@@ -570,7 +566,7 @@ const PROJECTS = {
       ['Seating','Reclining leather seats conceal individual cocktail bars. A third row rises from the floor when the occasion calls for it.'],
       ['The bar','A mirrored counter and backlit wall turn the rear of the room into a destination of its own.']],
     contact:'Tell us about the space you have in mind. We can discuss the possibilities and invite you to experience one of our rooms in person.'},
-  'wine-theatre':{name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine-theatre/cover',type:'Cinema & tasting room',
+  'wine-theatre':{featured:true,name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine-theatre/cover',type:'Cinema & tasting room',
     // Final project content (client, 30 Dec): cover = the house; gallery chapters The cinema, The wine cellar, The details.
     chapters:[{name:'The cinema',cover:'wine-theatre/cinema-cover',details:[
         ['wine-theatre/cinema-01','The cinema','3/2'],['wine-theatre/cinema-04','Screen','2/3'],['wine-theatre/cinema-02','Screen off','3/2'],
@@ -628,7 +624,7 @@ const PROJECTS = {
     details:[['Starlit ceiling','A fibre-optic sky stretches across the ceiling above the screen.'],
       ['Lines of light','Indirect light traces the ceiling and floor, guiding the eye to the image.'],
       ['Lounge seating','A deep modular sofa replaces rows of seats, for a more relaxed way of watching.']]},
-  'nam':{name:'NAM',tag:'Calm architecture, inside and out.',img:'nam/cover',type:'Private cinema',
+  'nam':{featured:true,name:'NAM',tag:'Calm architecture, inside and out.',img:'nam/cover',type:'Private cinema',
     chapters:[{name:'The cinema',cover:'nam/cinema-cover',details:[
         ['nam/cinema-01','The cinema','3/2'],['nam/cinema-03','Screen','2/3'],['nam/lighting.mp4','Lighting','9/16'],
         ['nam/cinema-02','Seating','3/2'],['nam/cinema-04','Seating','2/3'],['nam/cinema-05','Steps','2/3']]},
@@ -925,7 +921,7 @@ services(){
       <div class="shead"><div><span class="eyebrow">Home Cinema</span><h2 class="display d2">The Art of Home Cinema</h2></div></div>
       <div class="rooms">${[['Design','home-cinema/design','A space shaped around how you like to watch, down to the materials, proportions and lighting.'],
         ['Technology','home-cinema/technology','The right equipment for the room, carefully installed and tuned to perform at its best.'],
-        ['Seating','home-cinema/seating','A clear view from every position, with the comfort to settle in and stay a while.']].map((c,i)=>`<div class="rcard"><img src="${I(c[1])}" alt="${c[0]}" loading="lazy"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="meta"><h3>${c[0]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+        ['Seating','home-cinema/seating','A clear view from every position, with the comfort to settle in and stay a while.']].map((c,i)=>`<div class="rcard"><img src="${I(c[1])}" alt="${c[0]}" loading="lazy"><div class="meta"><h3>${c[0]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">The philosophy</span><h2 class="display d2">What every room shares</h2></div></div>
@@ -946,7 +942,7 @@ projects(){
     </div></section>`
   + `<section class="band"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Portfolio</span><h2 class="display d2">Our projects</h2></div></div>
-      <div class="rooms">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
+      <div class="rooms">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="band on-char"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">How we work</span><h2 class="display d2">Behind every project</h2></div></div>${steps(BESPOKE_STEPS)}</div></section>`
@@ -1072,7 +1068,8 @@ function projectView(k){
 
 /* mega menu content */
 document.getElementById('mega-services').innerHTML = Object.entries(SERVICES).map(([k,v])=>`<a class="mitem" href="#${k}"><div class="ph"><img src="${I(v.img)}" alt="" loading="lazy"></div><b>${v.name}</b><span>${v.tag}</span></a>`).join('');
-document.getElementById('mega-projects').innerHTML = Object.entries(PROJECTS).map(([k,p])=>`<a class="mitem" href="#${k}"><div class="ph"><img src="${I(p.img)}" alt="" loading="lazy"></div><b>${p.name}</b><span>${p.tag}</span></a>`).join('');
+// Menu shows only projects marked featured:true (Webflow: 'Featured in menu' switch on the Projects collection)
+document.getElementById('mega-projects').innerHTML = Object.entries(PROJECTS).filter(([k,p])=>p.featured).map(([k,p])=>`<a class="mitem" href="#${k}"><div class="ph"><img src="${I(p.img)}" alt="" loading="lazy"></div><b>${p.name}</b><span>${p.tag}</span></a>`).join('');
 
 const app = document.getElementById('app'), hdr = document.getElementById('hdr');
 let lenis = null;
