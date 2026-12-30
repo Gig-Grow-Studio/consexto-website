@@ -543,7 +543,7 @@ const ROOMS = {
 const LIVE = {};
 
 const PROJECTS = {
-  skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall/hero',type:'Private cinema',gallery:['skyfall','sky1','sky2','sky3','sky4'],
+  skyfall:{name:'Skyfall',tag:'Where precision meets immersion.',img:'skyfall/hero',type:'Private cinema',
     // Gallery chapters: provisional images until the client sends the project photography.
     // Final project content (client, 16 Dec): hero = the house; gallery chapters Cinema, Lounge Garage, 007 Garage.
     hero:'img/skyfall/hero.jpg',
@@ -566,12 +566,16 @@ const PROJECTS = {
       ['Seating','Reclining leather seats conceal individual cocktail bars. A third row rises from the floor when the occasion calls for it.'],
       ['The bar','A mirrored counter and backlit wall turn the rear of the room into a destination of its own.']],
     contact:'Tell us about the space you have in mind. We can discuss the possibilities and invite you to experience one of our rooms in person.'},
-  'wine-theatre':{name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine/cover',type:'Cinema & tasting room',gallery:['wine','sky3','sky1','sky4'],
-    // Gallery (Feedback #20): same structure as Skyfall. Images are provisional.
-    opening:['room80','The house'],
-    chapters:[{name:'The cinema',cover:'wine',details:[['lumen','Screen wall closed'],['seating','Seats'],['forma4','Lighting']]},
-      {name:'The reveal',cover:'forma2',details:[['detail','Wall opening'],['sky3','Wine storage'],['sky1','Tasting counter']]},
-      {name:'The details',cover:'living',details:[['forma3','Walnut latticework'],['axis','Armchairs'],['about','Finishes']]}],
+  'wine-theatre':{name:'Wine Theatre',tag:'Where cinema meets ritual.',img:'wine-theatre/cover',type:'Cinema & tasting room',
+    // Final project content (client, 30 Dec): cover = the house; gallery chapters The cinema, The wine cellar, The details.
+    chapters:[{name:'The cinema',cover:'wine-theatre/cinema-cover',details:[
+        ['wine-theatre/cinema-01','The cinema','3/2'],['wine-theatre/cinema-04','Screen','2/3'],['wine-theatre/cinema-02','Screen off','3/2'],
+        ['wine-theatre/cinema-05','Entrance','2/3'],['wine-theatre/cinema-03','Lighting','3/2']]},
+      {name:'The wine cellar',cover:'wine-theatre/cellar-cover',details:[
+        ['wine-theatre/cellar-01','Wine storage','3/2'],['wine-theatre/cellar-02','Wine storage','1080/1566'],['wine-theatre/cellar-03','The reveal','2/3']]},
+      {name:'The details',cover:'wine-theatre/details-cover',details:[
+        ['wine-theatre/details-01','Seating','3/2'],['wine-theatre/details-02','Control','2/3'],['wine-theatre/details-03','Seating','3/2'],
+        ['wine-theatre/details-04','Control','3/2'],['wine-theatre/details-05','Wine Theatre','3/2']]}],
     // Home page tab text (Feedback #8)
     tab:{title:'BEYOND THE SCREEN',intro:'Wine Theatre brings cinema and wine together in an intimate space. Cream reclining chairs face the screen, while backlit walnut latticework gives the room its warmth and character.',
       detail:['THE WINE CELLAR','The wall behind the screen opens to reveal a private wine cellar, with climate-controlled storage and a discreet counter for tasting.']},
