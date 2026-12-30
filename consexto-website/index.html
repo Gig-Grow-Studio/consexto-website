@@ -600,9 +600,9 @@ const HIFI = [
   ['Loudspeakers','Where design meets performance.','From sculptural floor-standing models to discreet built-ins, each pair is chosen for the room.'],
   ['Digital & streaming','Music, simplified.','Your collection and streaming services in one place, with simple access and uncompromised sound.']];
 const SMART = [
-  ['Network','network','A reliable connection supports everything from streaming and video calls to the systems that run your home.'],
-  ['Security','security','Keep an eye on your home with cameras, access control and alerts in one place.'],
-  ['Home Control','homecontrol','Adjust lighting, climate and shades from a simple interface or with a single touch.']];
+  ['Network','home-automation/network','A reliable connection supports everything from streaming and video calls to the systems that run your home.'],
+  ['Security','home-automation/security','Keep an eye on your home with cameras, access control and alerts in one place.'],
+  ['Home Control','home-automation/home-control','Adjust lighting, climate and shades from a simple interface or with a single touch.']];
 const CINEMA_PRINCIPLES = [
   ['Architectural precision','Every room begins with proportion, scale and materiality, integrating sound and image into the architecture from the start.'],
   ['Acoustic artistry','Absorption, diffusion and balance are carefully calibrated to create immersive, controlled and effortless sound.'],
@@ -799,7 +799,7 @@ services(){
 },
 
 'home-automation'(){
-  return hero({img:'seating',title:'Home Automation',lede:'Invisible technology. Effortless living.'})
+  return hero({img:'img/home-automation/hero.jpg',title:'Home Automation',lede:'Invisible technology. Effortless living.'})
   + `<section class="band on-light"><div class="wrap statement">
       <span class="eyebrow">Intelligence in motion</span>
       <p>Lights dim for the evening. The temperature is ready when you return. One simple control brings the house together, tailored to your routines and discreetly integrated into its architecture.</p>
@@ -808,7 +808,7 @@ services(){
       <div class="txt"><span class="eyebrow">Home automation</span><h2 class="display d2">Beauty in control</h2>
         <p class="body" style="margin:0">Lighting, climate, security and entertainment can be adjusted from one interface. Everyday routines can be set to happen automatically, so the house responds without asking for your attention.</p>
         <p class="body" style="margin:0">Controls and sensors are planned with the architecture, keeping the technology discreet and easy to use.</p></div>
-      <div class="ph" style="aspect-ratio:4/5"><img src="${I('room80')}" alt="Entrance with integrated control" loading="lazy"></div>
+      <div class="ph" style="aspect-ratio:4/5"><img src="${I('home-automation/beauty-in-control')}" alt="Control4 remote on a side table in a private cinema" loading="lazy"></div>
     </div></section>`
   + `<section class="band on-char" id="solutions"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our solutions</span><h2 class="display d2">One home, working together</h2></div></div>
