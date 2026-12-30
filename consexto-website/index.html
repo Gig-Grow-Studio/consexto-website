@@ -799,7 +799,7 @@ home(){
     </div></section>`
   + `<section class="band"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Services</span><h2 class="display d2">Integrated, by design</h2></div><a class="link" href="#services">All services ${arrow}</a></div>
-      <div class="rooms">${Object.entries(SERVICES).map(([k,v])=>`<a class="rcard" href="#${k}"><img src="${I(v.img)}" alt="${v.name}" loading="lazy"><span class="num">${v.num}</span><div class="meta"><h3>${v.name}</h3><p>${v.tag}</p><span class="link" style="min-height:32px">Discover ${arrow}</span></div></a>`).join('')}</div>
+      <div class="rooms">${Object.entries(SERVICES).map(([k,v])=>`<a class="rcard" href="#${k}"><img src="${I(v.img)}" alt="${v.name}" loading="lazy"><div class="meta"><h3>${v.name}</h3><p>${v.tag}</p><span class="link" style="min-height:32px">Discover ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="chapter"><img src="${I('wine')}" alt="" loading="lazy">
       <div class="wrap"><div class="chapter-in">
@@ -921,7 +921,7 @@ services(){
       <div class="shead"><div><span class="eyebrow">Home Cinema</span><h2 class="display d2">The Art of Home Cinema</h2></div></div>
       <div class="rooms">${[['Design','home-cinema/design','A space shaped around how you like to watch, down to the materials, proportions and lighting.'],
         ['Technology','home-cinema/technology','The right equipment for the room, carefully installed and tuned to perform at its best.'],
-        ['Seating','home-cinema/seating','A clear view from every position, with the comfort to settle in and stay a while.']].map((c,i)=>`<div class="rcard"><img src="${I(c[1])}" alt="${c[0]}" loading="lazy"><div class="meta"><h3>${c[0]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+        ['Seating','home-cinema/seating','A clear view from every position, with the comfort to settle in and stay a while.']].map((c,i)=>`<div class="rcard"><img src="${I(c[1])}" alt="${c[0]}" loading="lazy"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="meta"><h3>${c[0]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">The philosophy</span><h2 class="display d2">What every room shares</h2></div></div>
