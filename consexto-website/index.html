@@ -591,10 +591,10 @@ const SERVICES = {
     desc:'Lighting, climate, security and entertainment brought together in one simple control, tailored to your routines and discreetly integrated into the architecture.'}
 };
 const SOUND = [
-  ['Multi Room','multiroom','One home, many moods. Music moves naturally between spaces, each with its own rhythm.'],
-  ['Outdoor','outdoor','Take the big screen outside, where the setting becomes part of the story.'],
-  ['Living','living','A screen when you want it. A living room that still feels like yours.'],
-  ['Hi-Fi','lumen','Hear the texture, depth and detail of every recording, in a space made for listening.']];
+  ['Multi Room','image-and-sound/multi-room','One home, many moods. Music moves naturally between spaces, each with its own rhythm.'],
+  ['Outdoor','image-and-sound/outdoor','Take the big screen outside, where the setting becomes part of the story.'],
+  ['Living','image-and-sound/living','A screen when you want it. A living room that still feels like yours.'],
+  ['Hi-Fi','image-and-sound/hi-fi','Hear the texture, depth and detail of every recording, in a space made for listening.']];
 const HIFI = [
   ['Amplification','The heart of every system.','Control and dynamic range bring out the power and detail in every recording.'],
   ['Loudspeakers','Where design meets performance.','From sculptural floor-standing models to discreet built-ins, each pair is chosen for the room.'],
@@ -773,13 +773,13 @@ services(){
 },
 
 'image-and-sound'(){
-  return hero({img:'img/hlumen.webp',title:'Image & Sound',lede:'Designed to be seen. Created to be felt.'})
+  return hero({img:'img/home/hero-image-and-sound.webp',title:'Image & Sound',lede:'Designed to be seen. Created to be felt.'})
   + `<section class="band on-light"><div class="wrap statement">
       <span class="eyebrow">Image and sound</span>
       <p>Beyond the cinema room, image and sound become part of every space, seamlessly integrated into the architecture and designed around the way you live.</p>
     </div></section>`
   + `<section class="band"><div class="wrap split">
-      <div class="ph" style="aspect-ratio:4/5"><img src="${I('sky2')}" alt="Loudspeaker detail" loading="lazy"></div>
+      <div class="ph" style="aspect-ratio:4/5"><img src="${I('image-and-sound/our-approach')}" alt="Audio equipment rack" loading="lazy"></div>
       <div class="txt"><span class="eyebrow">Our approach</span><h2 class="display d2">Beyond entertainment. Into experience.</h2>
         <p class="body" style="margin:0">Every project begins with the space and the way it will be lived in. Image and sound are planned together, so each system feels intuitive and sits naturally within the architecture.</p>
         <p class="body" style="margin:0">Whether the moment calls for music, a film or simply a quieter atmosphere, the experience should feel effortless. The technology is carefully integrated, allowing the space and the experience to take centre stage.</p></div>
@@ -819,13 +819,13 @@ services(){
 },
 
 'home-cinema'(){
-  return hero({img:'img/hforma.webp',title:'Home Cinema',lede:'A decade of perfection. Designed around you.'})
+  return hero({img:'img/home/hero-home-cinema.webp',title:'Home Cinema',lede:'A decade of perfection. Designed around you.'})
   + `<section class="band on-light"><div class="wrap statement">
       <span class="eyebrow">The concept</span>
       <p>For years, Consexto has refined the art of home cinema, shaping light, sound and materials into immersive environments. Every project is approached as an architectural exercise, where technology is integrated with intention and every detail contributes to the experience.</p>
     </div></section>`
   + `<section class="band"><div class="wrap split">
-      <div class="ph" style="aspect-ratio:4/5"><img src="${I('detail')}" alt="Private cinema detail" loading="lazy"></div>
+      <div class="ph" style="aspect-ratio:4/5"><img src="${I('home-cinema/the-vision')}" alt="Entrance to a private cinema with an On Air sign" loading="lazy"></div>
       <div class="txt"><span class="eyebrow">The vision</span><h2 class="display d2">The pursuit of the perfect room</h2>
         <p class="body" style="margin:0">Geometry sets the rhythm of a room. Proportion, texture and light give it character.</p>
         <p class="body" style="margin:0">Together, we create a private cinema with a distinct sense of place and a clear purpose: to draw you into the film.</p></div>
@@ -836,9 +836,9 @@ services(){
     </div></section>`
   + `<section class="band on-char" id="collection"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Home Cinema</span><h2 class="display d2">The Art of Home Cinema</h2></div></div>
-      <div class="rooms">${[['Design','forma3','A space shaped around how you like to watch, down to the materials, proportions and lighting.'],
-        ['Technology','sky1','The right equipment for the room, carefully installed and tuned to perform at its best.'],
-        ['Seating','axis','A clear view from every position, with the comfort to settle in and stay a while.']].map((c,i)=>`<div class="rcard"><img src="${I(c[1])}" alt="${c[0]}" loading="lazy"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="meta"><h3>${c[0]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
+      <div class="rooms">${[['Design','home-cinema/design','A space shaped around how you like to watch, down to the materials, proportions and lighting.'],
+        ['Technology','home-cinema/technology','The right equipment for the room, carefully installed and tuned to perform at its best.'],
+        ['Seating','home-cinema/seating','A clear view from every position, with the comfort to settle in and stay a while.']].map((c,i)=>`<div class="rcard"><img src="${I(c[1])}" alt="${c[0]}" loading="lazy"><span class="num">${String(i+1).padStart(2,'0')}</span><div class="meta"><h3>${c[0]}</h3><p>${c[2]}</p></div></div>`).join('')}</div>
     </div></section>`
   + `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">The philosophy</span><h2 class="display d2">What every room shares</h2></div></div>
