@@ -874,9 +874,8 @@ contact(){
 
 
 function heroItems(){
-  const HI={'home-cinema':'hforma','image-and-sound':'hlumen','home-automation':'hseating'};
-  return Object.entries(SERVICES).map(([k,v])=>({num:v.num,name:v.name,img:HI[k],href:'#'+k,label:'Discover '+v.name}))
-    .concat([{num:'04',name:'Projects',img:'skyfall/hero',href:'#projects',label:'See our projects',bespoke:true}]);
+  const HI={'home-cinema':'home/hero-home-cinema','image-and-sound':'home/hero-image-and-sound','home-automation':'home/hero-home-automation'};
+  return Object.entries(SERVICES).map(([k,v])=>({num:v.num,name:v.name,img:HI[k],href:'#'+k,label:'Discover '+v.name}));
 }
 function heroHome(){
   const items=heroItems();
