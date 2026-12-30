@@ -452,7 +452,7 @@ button{font:inherit;color:inherit}
               <p>Every project, a signature.</p>
               <a class="link" href="#projects">All projects <span class="ar"></span></a>
             </div>
-            <div class="mega-items two" id="mega-projects"></div>
+            <div class="mega-items" id="mega-projects"></div>
           </div>
         </div>
       </div>
@@ -486,7 +486,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="ftr-cols">
       <div><h4>Services</h4><ul><li><a href="#home-cinema">Home Cinema</a></li><li><a href="#image-and-sound">Image &amp; Sound</a></li><li><a href="#home-automation">Home Automation</a></li></ul></div>
-      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li></ul></div>
+      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li><li><a href="#casa-na-areia">Casa na Areia</a></li></ul></div>
       <div><h4>Studio</h4><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Showrooms</h4><ul><li>Porto</li><li>Lisboa</li><li>Algarve</li></ul></div>
       <div><h4>Porto Lab</h4><ul><li>Av. da Boavista 3769 L29/30</li><li>4100-139 Porto, Portugal</li><li style="user-select:all">+351 222 022 106</li></ul></div>
@@ -583,7 +583,26 @@ const PROJECTS = {
     detailsTitle:'Designed to reveal',
     details:[['Backlit walnut','Backlit walnut latticework evokes a wine cellar, wrapping the cinema in a warm, intimate glow.'],
       ['A hidden cellar','The screen moves aside to reveal climate-controlled wine storage and a counter for tasting.'],
-      ['Cinema comfort','Cream reclining chairs bring contrast to the charcoal room, while acoustic panels give every scene its clarity.']]}
+      ['Cinema comfort','Cream reclining chairs bring contrast to the charcoal room, while acoustic panels give every scene its clarity.']]},
+  // New project (30 Dec). Copy below is a provisional draft based on the photography: confirm with the client.
+  'casa-na-areia':{name:'Casa na Areia',tag:'A cinema and a racing room, hidden in the architecture.',img:'casa-na-areia/cover',type:'Private cinema & sim racing room',
+    chapters:[{name:'The cinema',cover:'casa-na-areia/cinema-cover',details:[
+        ['casa-na-areia/cinema-01','The cinema','3/2'],['casa-na-areia/cinema-02','Screen','2/3'],['casa-na-areia/cinema-03','Lounge','2/3'],
+        ['casa-na-areia/hidden-door.mp4','Hidden entrance','9/16'],['casa-na-areia/cinema-04','Seating','2/3'],['casa-na-areia/cinema-05','Entrance','2/3'],
+        ['casa-na-areia/cinema-lights.mp4','Lighting','9/16'],['casa-na-areia/cinema-06','Steps','2/3'],['casa-na-areia/cinema-07','Seating','2/3'],
+        ['casa-na-areia/cinema-08','Lounge','2/3'],['casa-na-areia/cinema-09','Detail','3/4']]},
+      {name:'Sim racing room',cover:'casa-na-areia/racing-cover',details:[
+        ['casa-na-areia/racing-01','Simulators','2/3'],['casa-na-areia/racing-02','The room','3/2'],['casa-na-areia/racing-light.mp4','Lighting','9/16'],
+        ['casa-na-areia/racing-03','Simulators','2/3'],['casa-na-areia/racing-04','The room','2/3'],['casa-na-areia/racing-05','Lighting','3/4'],
+        ['casa-na-areia/racing-06','Detail','3/4']]},
+      {name:'Games room & details',cover:'casa-na-areia/details-cover',details:[
+        ['casa-na-areia/details-02','Steps','3/4'],['casa-na-areia/details-03','Technical room','3/4'],
+        ['casa-na-areia/details-04','Technical room','3/4']]}],
+    introTitle:'Two rooms, one house',intro:'Casa na Areia brings together a private cinema and a sim racing room. In the cinema, walnut-slatted walls and softly lit tiers frame the screen, and a door concealed in the timber panelling leads the way in. In the racing room, coloured light frames the screen and the simulators.',
+    detailsTitle:'Designed around the experience',
+    details:[['Hidden entrance','A door concealed in the slatted timber wall opens onto the cinema.'],
+      ['Tiered seating','Reclining armchairs and deep sofas share the room across stepped, softly lit levels.'],
+      ['Sim racing room','Racing simulators face a large screen, with lighting that shifts colour to set the mood.']]}
 };
 
 const SERVICES = {
@@ -863,7 +882,7 @@ projects(){
     </div></section>`
   + `<section class="band"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Portfolio</span><h2 class="display d2">Our projects</h2></div></div>
-      <div class="rooms two">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
+      <div class="rooms">${Object.entries(PROJECTS).map(([k,p])=>`<a class="rcard" href="#${k}" style="aspect-ratio:4/5"><img src="${I(p.img)}" alt="${p.name}" loading="lazy"><span class="num">${p.type}</span><div class="meta"><h3>${p.name}</h3><p>${p.tag}</p><span class="link" style="min-height:32px">View case study ${arrow}</span></div></a>`).join('')}</div>
     </div></section>`
   + `<section class="band on-char"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">How we work</span><h2 class="display d2">Behind every project</h2></div></div>${steps(BESPOKE_STEPS)}</div></section>`
