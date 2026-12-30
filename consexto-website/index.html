@@ -971,7 +971,7 @@ function setupCgVideos(){
 
 function projectView(k){
   const p = PROJECTS[k], keys = Object.keys(PROJECTS), nx = keys[(keys.indexOf(k)+1)%keys.length];
-  return hero({img:p.hero||p.img,title:p.name,lede:p.tag})
+  return hero({img:p.hero||I(p.img),title:p.name,lede:p.tag})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
       <div class="stack"><span class="eyebrow">The project</span><h2 class="display d2">${p.introTitle}</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)"><p class="body" style="margin:0">${p.intro}</p></div>
