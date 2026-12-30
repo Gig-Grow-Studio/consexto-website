@@ -663,24 +663,14 @@ function hero({img,eyebrow,title,lede,cta,center}){
 function cards(list,cols){
   return `<div class="cards" style="--c:${cols||list.length}">${list.map((x,i)=>`<div class="scard"><div class="ph"><img src="${I(x[1])}" alt="${x[0]}" loading="lazy"></div><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${x[0]}</h3><p>${x[2]}</p></div>`).join('')}</div>`;
 }
-function showrooms(){
-  return `<section class="band on-light"><div class="wrap">
-      <div class="shead"><div><span class="eyebrow">Our showrooms</span><h2 class="display d2">Experience it in person</h2></div></div>
-      <div class="shows">
-        <div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
-        <div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
-        <div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="#enquire">Book a visit ${arrow}</a></div>
-      </div>
-    </div></section>`;
-}
 // Showrooms with a photo slot: About and Contact pages.
 function aboutShowrooms(visit='#contact'){
   return `<section class="band on-light"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Our showrooms</span><h2 class="display d2">Experience it in person</h2></div></div>
       <div class="shows">
-        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Porto Lab showroom"> --></div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="${visit}">Book a visit ${arrow}</a></div>
-        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Lisboa showroom"> --></div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="${visit}">Book a visit ${arrow}</a></div>
-        <div><div class="sph"><!-- showroom photo: <img src="img/..." alt="Algarve showroom"> --></div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="${visit}">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><img src="img/showrooms/porto.jpg" alt="Porto Lab showroom" loading="lazy"></div><h3>Porto Lab</h3><p>Explore a dedicated cinema and a living room with a concealed screen, revealing different ways to experience sound and image.</p><p>Av. da Boavista 3769 L29/30, 4100-139 Porto</p><a class="link" href="${visit}">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><img src="img/showrooms/lisboa.jpg" alt="Lisboa showroom" loading="lazy"></div><h3>Lisboa</h3><p>Follow the red-lit passage through living and listening spaces to a private cinema, where sculpted walls, light and sound shape the experience.</p><p>Av. da Liberdade 190, 1250-147 Lisboa</p><a class="link" href="${visit}">Book a visit ${arrow}</a></div>
+        <div><div class="sph"><img src="img/showrooms/algarve.jpg" alt="Algarve showroom" loading="lazy"></div><h3>Algarve</h3><p>Step from a bright contemporary lounge into a deep-red private cinema, where sculpted panels and discreet lighting set the scene.</p><p>Rua do Comércio 120, 8135-107 Almancil</p><a class="link" href="${visit}">Book a visit ${arrow}</a></div>
       </div>
     </div></section>`;
 }
@@ -749,7 +739,7 @@ home(){
 },
 
 about(){
-  return hero({img:'about',title:'About us',lede:'Technology, Made Invisible'})
+  return hero({img:'img/about-hero.jpg',title:'About us',lede:'Technology, Made Invisible'})
   + `<section class="band on-light"><div class="wrap split" style="align-items:start">
       <div class="stack"><span class="eyebrow">Who we are</span><h2 class="display d2">Designed for the Way You Live</h2></div>
       <div class="stack" style="padding-top:clamp(0px,4vw,48px)">
@@ -855,7 +845,7 @@ services(){
       <div class="trio">${CINEMA_PRINCIPLES.map(p=>`<div><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div>
     </div></section>`
   + partnersBand()
-  + showrooms()
+  + aboutShowrooms('#enquire')
   + enquiry('Home Cinema','Your space. Our signature.',{eyebrow:'Start your project',text:'Every space is unique. Each model is designed to adapt to your home, your lifestyle and your vision.'});
 },
 
