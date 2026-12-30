@@ -486,7 +486,7 @@ button{font:inherit;color:inherit}
     </div>
     <div class="ftr-cols">
       <div><h4>Services</h4><ul><li><a href="#home-cinema">Home Cinema</a></li><li><a href="#image-and-sound">Image &amp; Sound</a></li><li><a href="#home-automation">Home Automation</a></li></ul></div>
-      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li><li><a href="#casa-na-areia">Casa na Areia</a></li></ul></div>
+      <div><h4>Projects</h4><ul><li><a href="#skyfall">Skyfall</a></li><li><a href="#wine-theatre">Wine Theatre</a></li><li><a href="#casa-na-areia">Casa na Areia</a></li><li><a href="#cine-deco">Ciné Deco</a></li><li><a href="#mozelos">Mozelos</a></li></ul></div>
       <div><h4>Studio</h4><ul><li><a href="#about">About us</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Showrooms</h4><ul><li>Porto</li><li>Lisboa</li><li>Algarve</li></ul></div>
       <div><h4>Porto Lab</h4><ul><li>Av. da Boavista 3769 L29/30</li><li>4100-139 Porto, Portugal</li><li style="user-select:all">+351 222 022 106</li></ul></div>
@@ -602,7 +602,28 @@ const PROJECTS = {
     detailsTitle:'Designed around the experience',
     details:[['Hidden entrance','A door concealed in the slatted timber wall opens onto the cinema.'],
       ['Tiered seating','Reclining armchairs and deep sofas share the room across stepped, softly lit levels.'],
-      ['Sim racing room','Racing simulators face a large screen, with lighting that shifts colour to set the mood.']]}
+      ['Sim racing room','Racing simulators face a large screen, with lighting that shifts colour to set the mood.']]},
+  // New projects (30 Dec). Copy below is a provisional draft based on the photography: confirm with the client.
+  'cine-deco':{name:'Ciné Deco',tag:'Art deco glamour, made private.',img:'cine-deco/cover',type:'Private cinema & bar',
+    chapters:[{name:'The cinema',cover:'cine-deco/cinema-cover',details:[
+        ['cine-deco/cinema-01','Seating','3/2'],['cine-deco/cinema-02','Screen','3/2'],['cine-deco/cinema-03','Seating','5541/3810']]},
+      {name:'The bar',cover:'cine-deco/bar-cover',details:[
+        ['cine-deco/bar-01','Backlit wall','3/2'],['cine-deco/bar-02','Lounge','2/3']]},
+      {name:'The details',cover:'cine-deco/details-cover',details:[
+        ['cine-deco/details-01','Entrance','2/3'],['cine-deco/details-02','Seating','2/3']]}],
+    introTitle:'A cinema with a view',intro:'Ciné Deco is a private cinema with an art deco soul. Tiered ivory leather seating faces the screen, while a backlit stone wall turns the back of the room into a bar. Pleated walls and a starlit ceiling wrap the room in warmth.',
+    detailsTitle:'Designed for the evening',
+    details:[['Backlit stone','A wall of backlit stone lights up the bar and gives the room its glow.'],
+      ['Ivory leather','Reclining ivory leather sofas, with walnut side tables at hand.'],
+      ['The welcome','A backlit Ciné Deco sign marks the entrance to the room.']]},
+  'mozelos':{name:'Mozelos',tag:'A dark room, made for the screen.',img:'mozelos/cover',type:'Private cinema',
+    chapters:[{name:'The cinema',cover:'mozelos/cinema-cover',details:[
+        ['mozelos/cinema-01','Screen','2/3'],['mozelos/cinema-02','Lounge','2/3'],['mozelos/cinema-03','Entrance','2/3'],['mozelos/cinema-04','Starlit ceiling','2/3']]}],
+    introTitle:'Under the stars',intro:'In Mozelos, every surface steps back so the image can take over. Dark walls, a starlit ceiling and lines of soft light frame the screen, with a deep lounge sofa to enjoy it.',
+    detailsTitle:'Designed to disappear',
+    details:[['Starlit ceiling','A fibre-optic sky stretches across the ceiling above the screen.'],
+      ['Lines of light','Indirect light traces the ceiling and floor, guiding the eye to the image.'],
+      ['Lounge seating','A deep modular sofa replaces rows of seats, for a more relaxed way of watching.']]}
 };
 
 const SERVICES = {
@@ -973,7 +994,7 @@ function chapterGallery(p){
   const chapters = p.chapters.map((c,ci)=>{
     const cover = `<div class="cg-cover">${item(c.cover,`${p.name}, ${c.name}`)}`;
     return `<div class="cg-ch">${cover}<div class="cg-name"><span class="eyebrow">${String(ci+1).padStart(2,'0')}</span><h3 class="display d2">${c.name}</h3></div></div>
-      <div class="cg-grid" style="--cols:${Math.min(3,c.details.length)}">${c.details.map(([src,label,r],i)=>`<figure style="--r:${r||ratios[i%ratios.length]}">${item(src,`${p.name}, ${label}`)}<figcaption><span>${label}</span><span class="eyebrow">${c.name}</span></figcaption></figure>`).join('')}</div></div>`;
+      <div class="cg-grid" style="--cols:${c.details.length===4?2:Math.min(3,c.details.length)}">${c.details.map(([src,label,r],i)=>`<figure style="--r:${r||ratios[i%ratios.length]}">${item(src,`${p.name}, ${label}`)}<figcaption><span>${label}</span><span class="eyebrow">${c.name}</span></figcaption></figure>`).join('')}</div></div>`;
   }).join('');
   return `<section class="band" id="gallery" data-gallery="${all.join(',')}"><div class="wrap">
       <div class="shead"><div><span class="eyebrow">Gallery</span><h2 class="display d2">Inside ${p.name}</h2></div></div>
